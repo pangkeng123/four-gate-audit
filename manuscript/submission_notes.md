@@ -50,7 +50,7 @@
 ## 5. 投稿前必须补的三件事
 
 1. **作者与单位**、通讯作者、致谢、基金信息（稿件中已留 `[to be completed]`）。
-2. **数据与代码仓库链接**：三个脚本与 JSON 需上传到一个公开仓库（GitHub 或 Zenodo），稿件末尾 `[repository link to be completed]` 替换。
+2. **数据与代码仓库链接**：三个脚本与 JSON 需上传到一个公开仓库（GitHub 或 Zenodo），稿件末尾 `https://github.com/pangkeng123/four-gate-audit` 替换。
 3. **文献核对**：参考文献 [3] Nuijten 四步、[5] Nosek & Errington 2020、[11] Hemerik & Koning 2026 为项目描述 / 演讲 / 期刊 Short Communication，格式与卷期请按 IMS 样式逐条核对；[4] Harvey–Sancetta–Zhao 是 NBER 工作论文（w34898, 2026-02），非期刊论文，已如实标注。
 
 ## 6. 第二步 TAS 预案（本稿被拒后）
