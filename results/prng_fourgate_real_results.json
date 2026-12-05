@@ -1,0 +1,400 @@
+{
+ "meta": {
+  "date": "2026-12-05",
+  "round": 2,
+  "data_type": "real on-chain addresses",
+  "sources": [
+   "milksad.info/disclosure.html (官方披露页)",
+   "mempool.space/api/address/:addr (余额/交易数)",
+   "mempool.space/api/tx + blockstream.info/api/tx (vin回溯)"
+  ],
+  "thresholds": {
+   "alpha": 0.05,
+   "repro": 0.2,
+   "V": 0.03
+  },
+  "group_sizes": {
+   "pub_recv": 3,
+   "pub_suspect": 4,
+   "collectors": 5,
+   "swept": 28,
+   "csprng": 200
+  },
+  "decoder_ok": true
+ },
+ "address_profiles": {
+  "pub_recv": [
+   {
+    "addr": "3GMQRwh8Yz1WVftLPiFr9PoYdqrizHcA9R",
+    "label": "接收1~5.05BTC",
+    "vin_repeat": 1
+   },
+   {
+    "addr": "3LwDzjA1xH8amCHuvU9YjWST6rsyfPmvmU",
+    "label": "接收2~9.74BTC",
+    "vin_repeat": 1
+   },
+   {
+    "addr": "3D2mKf28exn26v7BCVe9AXrrg4BY7qvYcv",
+    "label": "接收3~14.85BTC",
+    "vin_repeat": 1
+   }
+  ],
+  "pub_suspect": [
+   {
+    "addr": "bc1qdmpx2th8h7l4j0z93sxnrlpuaxfvkkfxlv7n2c",
+    "label": "疑似攻击者(0.1382BTC)",
+    "vin_repeat": 41
+   },
+   {
+    "addr": "bc1qpnq4q7dcgvpuz8z9dy3d3jp4vuumw0hte4d32n",
+    "label": "疑似攻击者(0.0700BTC)",
+    "vin_repeat": 175
+   },
+   {
+    "addr": "bc1qf9q85mt73sr0vzlqkvy75pyal3g5w2ca7zx3cv",
+    "label": "疑似攻击者(0.0045BTC)",
+    "vin_repeat": 18
+   },
+   {
+    "addr": "bc1q5rcm7gcl3n50q93xcwwz5una7xy89unlqhy075",
+    "label": "疑似攻击者(0.1147BTC)",
+    "vin_repeat": 3
+   }
+  ],
+  "collectors": [
+   {
+    "addr": "3NDidbzgH5rFVeHXPeGSsZ3sSxYbwzwWFM",
+    "label": "第一笔归集地址",
+    "vin_repeat": 14
+   },
+   {
+    "addr": "bc1q6zn3legxcazc4ad29npcl4sz25eyqyapmyy4qm",
+    "label": "第二笔归集地址",
+    "vin_repeat": 167
+   },
+   {
+    "addr": "bc1q9xttksn75mxst5rc4l42dt6pp7k2yq7jdczwjt",
+    "label": "第二笔归集地址",
+    "vin_repeat": 26
+   },
+   {
+    "addr": "bc1qkgdsauclu93qgnnhml4p3racms0m4yw846s8lh",
+    "label": "第二笔归集地址",
+    "vin_repeat": 23
+   },
+   {
+    "addr": "bc1qxs3ugdgda5ljt20uuqegljzlq8rnjcxnjrjj6h",
+    "label": "第三笔归集地址",
+    "vin_repeat": 71
+   }
+  ],
+  "swept_count": 28
+ },
+ "results": [
+  {
+   "name": "pub_recv|byte_uniform256",
+   "group": "pub_recv",
+   "p": 0.12354271170418972,
+   "chi2": 281.3333333333335,
+   "df": 255,
+   "V": 2.165384235854896,
+   "repro": 0.08167263084246218,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "真实地址=hash160/witness输出，字节必然均匀；预期不检出（正确行为）"
+  },
+  {
+   "name": "pub_recv|byte_root9",
+   "group": "pub_recv",
+   "p": 0.29422991649656394,
+   "chi2": 9.6,
+   "df": 8,
+   "V": 0.4,
+   "repro": 0.3001225239993904,
+   "G1": false,
+   "G2": true,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "哈希输出的数字根应均匀；预期不检出"
+  },
+  {
+   "name": "pub_recv|addr_repeat",
+   "group": "pub_recv",
+   "p": 0.9986180234021149,
+   "chi2": 3.0000030000030006e-06,
+   "df": 1,
+   "V": 0.0010000005000003751,
+   "repro": 1.0,
+   "G1": false,
+   "G2": true,
+   "G3": false,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "归集行为：0/3个地址被vin重复消费；这是归集信号，非PRNG缺陷"
+  },
+  {
+   "name": "pub_recv|half_domain_misspec",
+   "group": "pub_recv",
+   "p": 9.485737571073455e-15,
+   "chi2": 60.0,
+   "df": 1,
+   "V": 1.0,
+   "repro": 1.0,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": false,
+   "four": false,
+   "is_h1": false,
+   "note": "G4拦截：分析者用0.9/0.1零分布，真实机制0.5/0.5"
+  },
+  {
+   "name": "pub_suspect|byte_uniform256",
+   "group": "pub_suspect",
+   "p": 0.3112004254132813,
+   "chi2": 265.59999999999985,
+   "df": 255,
+   "V": 1.8220867158288592,
+   "repro": -0.005994906493301825,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "真实地址=hash160/witness输出，字节必然均匀；预期不检出（正确行为）"
+  },
+  {
+   "name": "pub_suspect|byte_root9",
+   "group": "pub_suspect",
+   "p": 0.5285628091523971,
+   "chi2": 7.075,
+   "df": 8,
+   "V": 0.29738443133425796,
+   "repro": 0.047669548113105635,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "哈希输出的数字根应均匀；预期不检出"
+  },
+  {
+   "name": "pub_suspect|addr_repeat",
+   "group": "pub_suspect",
+   "p": 0.0,
+   "chi2": 3999996.0,
+   "df": 1,
+   "V": 999.999499999875,
+   "repro": 1.0,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": true,
+   "four": true,
+   "is_h1": true,
+   "note": "归集行为：4/4个地址被vin重复消费；这是归集信号，非PRNG缺陷"
+  },
+  {
+   "name": "pub_suspect|half_domain_misspec",
+   "group": "pub_suspect",
+   "p": 3.337423404657621e-22,
+   "chi2": 93.88888888888889,
+   "df": 1,
+   "V": 1.0833333333333333,
+   "repro": 0.9999999999999998,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": false,
+   "four": false,
+   "is_h1": false,
+   "note": "G4拦截：分析者用0.9/0.1零分布，真实机制0.5/0.5"
+  },
+  {
+   "name": "collectors|byte_uniform256",
+   "group": "collectors",
+   "p": 0.26666167707240757,
+   "chi2": 268.6400000000001,
+   "df": 255,
+   "V": 1.6390240998838306,
+   "repro": 0.024097301659770223,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "真实地址=hash160/witness输出，字节必然均匀；预期不检出（正确行为）"
+  },
+  {
+   "name": "collectors|byte_root9",
+   "group": "collectors",
+   "p": 0.41608776744638587,
+   "chi2": 8.18,
+   "df": 8,
+   "V": 0.28600699292150183,
+   "repro": 0.15910631915268822,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "哈希输出的数字根应均匀；预期不检出"
+  },
+  {
+   "name": "collectors|addr_repeat",
+   "group": "collectors",
+   "p": 0.0,
+   "chi2": 4999995.000000001,
+   "df": 1,
+   "V": 999.9994999998751,
+   "repro": 1.0000000000000002,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": true,
+   "four": true,
+   "is_h1": true,
+   "note": "归集行为：5/5个地址被vin重复消费；这是归集信号，非PRNG缺陷"
+  },
+  {
+   "name": "collectors|half_domain_misspec",
+   "group": "collectors",
+   "p": 1.6058444714298802e-42,
+   "chi2": 186.77777777777777,
+   "df": 1,
+   "V": 1.3666666666666667,
+   "repro": 1.0,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": false,
+   "four": false,
+   "is_h1": false,
+   "note": "G4拦截：分析者用0.9/0.1零分布，真实机制0.5/0.5"
+  },
+  {
+   "name": "swept|byte_uniform256",
+   "group": "swept",
+   "p": 0.07880732996520219,
+   "chi2": 287.5428571428568,
+   "df": 255,
+   "V": 0.7165677830848254,
+   "repro": 0.04226187657317697,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "真实地址=hash160/witness输出，字节必然均匀；预期不检出（正确行为）"
+  },
+  {
+   "name": "swept|byte_root9",
+   "group": "swept",
+   "p": 0.9842199095064816,
+   "chi2": 1.889285714285714,
+   "df": 8,
+   "V": 0.058083771311752116,
+   "repro": -0.6864768826791926,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "哈希输出的数字根应均匀；预期不检出"
+  },
+  {
+   "name": "swept|addr_repeat",
+   "group": "swept",
+   "p": 0.0,
+   "chi2": 2285700.571442857,
+   "df": 1,
+   "V": 285.7134285710357,
+   "repro": -1.0,
+   "G1": true,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "归集行为：8/28个地址被vin重复消费；这是归集信号，非PRNG缺陷"
+  },
+  {
+   "name": "swept|half_domain_misspec",
+   "group": "swept",
+   "p": 3.0373101406026895e-236,
+   "chi2": 1077.1626984126983,
+   "df": 1,
+   "V": 1.3869047619047619,
+   "repro": 1.0,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": false,
+   "four": false,
+   "is_h1": false,
+   "note": "G4拦截：分析者用0.9/0.1零分布，真实机制0.5/0.5"
+  },
+  {
+   "name": "csprng|byte_uniform256",
+   "group": "csprng",
+   "p": 0.08883157922049753,
+   "chi2": 285.9520000000001,
+   "df": 255,
+   "V": 0.2673723994730945,
+   "repro": 0.0416590660005057,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "真实地址=hash160/witness输出，字节必然均匀；预期不检出（正确行为）"
+  },
+  {
+   "name": "csprng|byte_root9",
+   "group": "csprng",
+   "p": 0.3902395363632757,
+   "chi2": 8.456000000000001,
+   "df": 8,
+   "V": 0.0459782557302906,
+   "repro": 0.09760789346256182,
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": true,
+   "four": false,
+   "is_h1": false,
+   "note": "哈希输出的数字根应均匀；预期不检出"
+  },
+  {
+   "name": "csprng|half_domain_misspec",
+   "group": "csprng",
+   "p": 0.0,
+   "chi2": 7254.044444444445,
+   "df": 1,
+   "V": 1.3466666666666667,
+   "repro": 1.0,
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": false,
+   "four": false,
+   "is_h1": false,
+   "note": "G4拦截：分析者用0.9/0.1零分布，真实机制0.5/0.5"
+  }
+ ]
+}
