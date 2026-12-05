@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "seed": 20261205,
+  "r_split_thr": 0.2,
+  "r_rep_thr": 0.2,
+  "p_thr": 0.05,
+  "N_main": 300,
+  "N_robust": 100,
+  "true_rep_rule": "r_rep>0.20 AND independent B p<0.05"
+ },
+ "scenarios": [
+  {
+   "scenario": "S1 稳定真偏差 k16",
+   "N": 300,
+   "r_split_mean": 0.6081,
+   "r_split_sd": 0.1526,
+   "r_rep_mean": 0.757,
+   "r_rep_sd": 0.0843,
+   "p_B_sig_rate": 1.0,
+   "cells": {
+    "split_pass_rep_pass": 296,
+    "split_pass_rep_fail": 0,
+    "split_fail_rep_pass": 4,
+    "split_fail_rep_fail": 0
+   },
+   "agreement": 0.9867,
+   "split_pass_given_rep_pass": 0.9867,
+   "rep_pass_given_split_pass": 1.0,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S2 批次效应 k16",
+   "N": 300,
+   "r_split_mean": 0.2384,
+   "r_split_sd": 0.2277,
+   "r_rep_mean": -0.021,
+   "r_rep_sd": 0.2488,
+   "p_B_sig_rate": 0.05,
+   "cells": {
+    "split_pass_rep_pass": 2,
+    "split_pass_rep_fail": 183,
+    "split_fail_rep_pass": 1,
+    "split_fail_rep_fail": 114
+   },
+   "agreement": 0.3867,
+   "split_pass_given_rep_pass": 0.6667,
+   "rep_pass_given_split_pass": 0.0108,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.01 k16",
+   "N": 300,
+   "r_split_mean": 0.0268,
+   "r_split_sd": 0.2546,
+   "r_rep_mean": 0.0304,
+   "r_rep_sd": 0.2669,
+   "p_B_sig_rate": 0.0633,
+   "cells": {
+    "split_pass_rep_pass": 1,
+    "split_pass_rep_fail": 70,
+    "split_fail_rep_pass": 2,
+    "split_fail_rep_fail": 227
+   },
+   "agreement": 0.76,
+   "split_pass_given_rep_pass": 0.3333,
+   "rep_pass_given_split_pass": 0.0141,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.02 k16",
+   "N": 300,
+   "r_split_mean": 0.0096,
+   "r_split_sd": 0.2594,
+   "r_rep_mean": 0.0437,
+   "r_rep_sd": 0.2348,
+   "p_B_sig_rate": 0.0533,
+   "cells": {
+    "split_pass_rep_pass": 0,
+    "split_pass_rep_fail": 74,
+    "split_fail_rep_pass": 4,
+    "split_fail_rep_fail": 222
+   },
+   "agreement": 0.74,
+   "split_pass_given_rep_pass": 0.0,
+   "rep_pass_given_split_pass": 0.0,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.04 k16",
+   "N": 300,
+   "r_split_mean": 0.108,
+   "r_split_sd": 0.248,
+   "r_rep_mean": 0.1906,
+   "r_rep_sd": 0.2343,
+   "p_B_sig_rate": 0.1833,
+   "cells": {
+    "split_pass_rep_pass": 10,
+    "split_pass_rep_fail": 100,
+    "split_fail_rep_pass": 18,
+    "split_fail_rep_fail": 172
+   },
+   "agreement": 0.6067,
+   "split_pass_given_rep_pass": 0.3571,
+   "rep_pass_given_split_pass": 0.0909,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.06 k16",
+   "N": 300,
+   "r_split_mean": 0.1738,
+   "r_split_sd": 0.251,
+   "r_rep_mean": 0.3141,
+   "r_rep_sd": 0.2243,
+   "p_B_sig_rate": 0.32,
+   "cells": {
+    "split_pass_rep_pass": 38,
+    "split_pass_rep_fail": 105,
+    "split_fail_rep_pass": 38,
+    "split_fail_rep_fail": 119
+   },
+   "agreement": 0.5233,
+   "split_pass_given_rep_pass": 0.5,
+   "rep_pass_given_split_pass": 0.2657,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.08 k16",
+   "N": 300,
+   "r_split_mean": 0.2996,
+   "r_split_sd": 0.2358,
+   "r_rep_mean": 0.4684,
+   "r_rep_sd": 0.1866,
+   "p_B_sig_rate": 0.5933,
+   "cells": {
+    "split_pass_rep_pass": 112,
+    "split_pass_rep_fail": 93,
+    "split_fail_rep_pass": 54,
+    "split_fail_rep_fail": 41
+   },
+   "agreement": 0.51,
+   "split_pass_given_rep_pass": 0.6747,
+   "rep_pass_given_split_pass": 0.5463,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.1 k16",
+   "N": 300,
+   "r_split_mean": 0.4042,
+   "r_split_sd": 0.2027,
+   "r_rep_mean": 0.5866,
+   "r_rep_sd": 0.1513,
+   "p_B_sig_rate": 0.8067,
+   "cells": {
+    "split_pass_rep_pass": 204,
+    "split_pass_rep_fail": 51,
+    "split_fail_rep_pass": 37,
+    "split_fail_rep_fail": 8
+   },
+   "agreement": 0.7067,
+   "split_pass_given_rep_pass": 0.8465,
+   "rep_pass_given_split_pass": 0.8,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S3 小效应 θ=0.15 k16",
+   "N": 300,
+   "r_split_mean": 0.5897,
+   "r_split_sd": 0.1428,
+   "r_rep_mean": 0.7495,
+   "r_rep_sd": 0.0918,
+   "p_B_sig_rate": 0.9933,
+   "cells": {
+    "split_pass_rep_pass": 296,
+    "split_pass_rep_fail": 2,
+    "split_fail_rep_pass": 2,
+    "split_fail_rep_fail": 0
+   },
+   "agreement": 0.9867,
+   "split_pass_given_rep_pass": 0.9933,
+   "rep_pass_given_split_pass": 0.9933,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S4 零分布误设 k16",
+   "N": 300,
+   "r_split_mean": 0.956,
+   "r_split_sd": 0.0162,
+   "r_rep_mean": 0.977,
+   "r_rep_sd": 0.0087,
+   "p_B_sig_rate": 1.0,
+   "cells": {
+    "split_pass_rep_pass": 300,
+    "split_pass_rep_fail": 0,
+    "split_fail_rep_pass": 0,
+    "split_fail_rep_fail": 0
+   },
+   "agreement": 1.0,
+   "split_pass_given_rep_pass": 1.0,
+   "rep_pass_given_split_pass": 1.0,
+   "g4_verdict": "G4判假象(拦截)"
+  },
+  {
+   "scenario": "S1 稳定真偏差 k256",
+   "N": 100,
+   "r_split_mean": 0.0773,
+   "r_split_sd": 0.0617,
+   "r_rep_mean": 0.1532,
+   "r_rep_sd": 0.0647,
+   "p_B_sig_rate": 0.68,
+   "cells": {
+    "split_pass_rep_pass": 0,
+    "split_pass_rep_fail": 3,
+    "split_fail_rep_pass": 17,
+    "split_fail_rep_fail": 80
+   },
+   "agreement": 0.8,
+   "split_pass_given_rep_pass": 0.0,
+   "rep_pass_given_split_pass": 0.0,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S2 批次效应 k256",
+   "N": 100,
+   "r_split_mean": 0.0031,
+   "r_split_sd": 0.0605,
+   "r_rep_mean": 0.0012,
+   "r_rep_sd": 0.0658,
+   "p_B_sig_rate": 0.06,
+   "cells": {
+    "split_pass_rep_pass": 0,
+    "split_pass_rep_fail": 0,
+    "split_fail_rep_pass": 0,
+    "split_fail_rep_fail": 100
+   },
+   "agreement": 1.0,
+   "split_pass_given_rep_pass": 0.0,
+   "rep_pass_given_split_pass": 0.0,
+   "g4_verdict": "机制正确"
+  },
+  {
+   "scenario": "S4 零分布误设 k256",
+   "N": 100,
+   "r_split_mean": 0.5157,
+   "r_split_sd": 0.0293,
+   "r_rep_mean": 0.6857,
+   "r_rep_sd": 0.0241,
+   "p_B_sig_rate": 1.0,
+   "cells": {
+    "split_pass_rep_pass": 100,
+    "split_pass_rep_fail": 0,
+    "split_fail_rep_pass": 0,
+    "split_fail_rep_fail": 0
+   },
+   "agreement": 1.0,
+   "split_pass_given_rep_pass": 1.0,
+   "rep_pass_given_split_pass": 1.0,
+   "g4_verdict": "G4判假象(拦截)"
+  }
+ ]
+}
