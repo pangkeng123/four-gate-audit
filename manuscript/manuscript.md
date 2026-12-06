@@ -3,8 +3,8 @@
 **Short Communication — submission draft for *Statistical Science***
 
 > Target section: Short Communications (upper bound 10 pages including references).
-> Authors and affiliation: [to be completed].
-> Correspondence: [to be completed].
+> Author: Ling Zhang (张玲), Independent Scholar (独立学者).
+> Correspondence: 123533586@qq.com.
 > Word count and page estimate: see `StatisticalScience_SC_投稿说明.md`.
 
 ---
