@@ -43,15 +43,28 @@
 >
 > We consider this a Short Communication because it is a short simulation experiment that points out downsides of a widely used procedure that have hitherto gone unnoticed, within the scope of the new Short Communications platform. The manuscript is approximately 2,800 words with two tables and three figures, well within the 10-page bound.
 >
-> All simulations use a fixed seed and the code and data are available at [repository link]. This is original work, not under consideration elsewhere.
+> All simulations use a fixed seed and the code and data are available at https://github.com/pangkeng123/four-gate-audit. This is original work, not under consideration elsewhere.
 >
-> Sincerely, [authors]
+> Sincerely,
+> Ling Zhang
+> 123533586@qq.com
 
-## 5. 投稿前必须补的三件事
+## 5. 投稿前状态（已完成 / 待补）
 
-1. **作者与单位**、通讯作者、致谢、基金信息（稿件中已留 `[to be completed]`）。
-2. **数据与代码仓库链接**：三个脚本与 JSON 需上传到一个公开仓库（GitHub 或 Zenodo），稿件末尾 `https://github.com/pangkeng123/four-gate-audit` 替换。
-3. **文献核对**：参考文献 [3] Nuijten 四步、[5] Nosek & Errington 2020、[11] Hemerik & Koning 2026 为项目描述 / 演讲 / 期刊 Short Communication，格式与卷期请按 IMS 样式逐条核对；[4] Harvey–Sancetta–Zhao 是 NBER 工作论文（w34898, 2026-02），非期刊论文，已如实标注。
+**已完成**
+- **数据与代码仓库**：`https://github.com/pangkeng123/four-gate-audit`（Public，30 文件），稿件末尾链接与 cover letter 均已替换。
+- **参考文献核对**：12 条按 IMS 官方样例（`sts-sample.pdf` / `sts-sample.tex`）逐条重排：[11] 页码改为 222–226 并删去误混的栏目名；[3] 改为可查证的 2019 年 MetaScience / Replication Day 演讲；[12] 补出版地 Princeton, NJ；正文引用与文献列表一一对应。
+- **Statement on AI use**：按 IMS 2026-11-08 生效的新政策，以独立专节置于参考文献紧前（见官方 `https://imstat.org/journals-and-publications/policy-on-use-of-ai/`）。逐项披露四类用途：Markdown→imsart LaTeX 转换与排版、实验/绘图脚本编写调试、书目信息与 IMS 格式核对、英文单句润色；并声明研究问题、四关框架、实验设计、数值结果均由作者在无 AI 参与下完成，AI 未撰写论文或整节，作者对全部内容负责。
+
+**已完成**
+- **作者与联系方式**：作者 Ling Zhang（张玲），邮箱 `123533586@qq.com` 已写入 LaTeX 主页脚与 PDF 首页（手机联系方式仅在本地记录，投稿时填 EJMS 系统，不写入公开仓库）。
+
+**待补（需作者确认）**
+1. **单位（Affiliation）✅ 已定**：Independent Scholar（独立学者），已写入 LaTeX 与 PDF。
+2. **致谢 ✅ 已定**："The author thanks Liang Wenfeng."，置于 AI 声明之前（IMS 模板 acks 环境）。基金如有仍待补。
+3. **EJMS 合规确认**：IMS 新政策要求"稿件声明 + EJMS 系统确认"双重披露，投稿时须在系统里确认本文符合 AI 政策；cover letter 首句写明投 Short Communications。
+4. **AI 声明事实核对**：上述四类用途基于本次成稿实际过程，请作者确认与实际一致；如需写明具体工具名称/版本，或补充其他 AI 使用环节（如文献检索、翻译），告知后我同步修改正文与 EJMS 填法。
+5. IMS 强烈建议投稿时同步公开预印本（如 arXiv），可选。
 
 ## 6. 第二步 TAS 预案（本稿被拒后）
 
