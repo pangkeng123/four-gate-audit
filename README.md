@@ -23,7 +23,7 @@ Four gates are applied in order of increasing cost:
 src/       simulation and figure-generation scripts (pure Python standard library)
 results/   published result JSON files for all experiments
 figures/   the three submission figures, as SVG and vector PDF
-manuscript/ the submission draft and a detailed submission note
+manuscript/ the typeset submission PDF, its LaTeX source and figure PDFs, an early Markdown draft, and a detailed submission note
 data/      a 20,000-address sample from the Milk Sad weak-PRNG dataset
 tools/     SVG → vector PDF conversion helper
 ```
@@ -43,6 +43,8 @@ python src/SC_build_figures.py            # rebuild Figures 2–3 as SVG
 All simulations use fixed seed `20261205`; E1 and the figure rebuilds have been verified to reproduce the committed results byte-for-byte. E2 and E3 are heavier (E2 spans 16 designs with 30–200 null replications each) and take several minutes.
 
 For the vector PDFs, install `svglib` and `reportlab`, then run `python tools/svg_to_pdf.py`.
+
+The typeset submission is `manuscript/manuscript.pdf` (5 pages, IMS `imsart` class, `\documentclass[sts]{imsart}`). Its source is `manuscript/manuscript.tex`; recompiling requires `imsart.cls`/`imsart.sty` from the IMS Statistical Science template repository (`vtex-soft/texsupport.ims-sts`) placed alongside the source, plus a TeX engine such as tectonic. The three figure PDFs it includes are under `manuscript/figures/`. The `Statement on AI use` section is placed immediately before the bibliography, as required by the IMS policy effective 8 November 2026.
 
 ## Data
 
