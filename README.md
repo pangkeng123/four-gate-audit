@@ -1,56 +1,95 @@
-# Where do false signals die?
+# Oracle-free diagnostic for null-distribution misspecification
 
-Reproduction package for the manuscript *"Where do false signals die? A four-gate audit of null-distribution misspecification in high-dimensional screening"*, submitted as a **Short Communication** to *Statistical Science*.
+Reproduction package for two related manuscripts:
 
-## What this repository contains
+1. **Reformulated method paper** (current): *An oracle-free diagnostic for
+   null-distribution misspecification in high-dimensional screening*. Files:
+   `manuscript/oracle_free_diagnostic.tex` / `.pdf`, compiled with `article`
+   (tectonic suffices). This paper reframes the earlier audit as a general,
+   provable diagnostic, `V_diag`.
+2. **Earlier audit paper** (background): *Where do false signals die? A
+   four-gate audit of null-distribution misspecification in high-dimensional
+   screening*. Files: `manuscript/manuscript.tex` / `.pdf`. The four-gate
+   simulationscripts and figures remain here for reference.
 
-A controlled simulation study of a single question: **when the null distribution is wrong, at which screening gate does a false signal stop?**
+## What the reformulated paper adds
 
-Four gates are applied in order of increasing cost:
+A pooled, oracle-free diagnostic of null-distribution misspecification:
 
-| Gate | Name | Criterion |
-|---|---|---|
-| G1 | Statistical significance | BH-FDR ≤ 0.05 (BY / max-T reported under dependence) |
-| G2 | Split-half stability | Pearson correlation of residual vectors from two halves of one sample, r > 0.20 |
-| G3 | Substantive magnitude | V_norm = sqrt(χ²/(k−1)) ≥ calibrated threshold |
-| G4 | Mechanism validity | the null distribution is derived from the correct data-generating mechanism |
+- Statistic: `r_i^(j) = (c_i^(j) - n q_i)/sqrt(n q_i)`,
+  `R_i = (1/sqrt(m)) sum_j r_i^(j)`,
+  `chi2_pool = sum_i R_i^2`, `V_diag = sqrt(chi2_pool/(k-1))`.
+  It uses only the observed counts `{c^(j)}` and the null `{q^(j)}` the
+  investigator assumed; the true generating mechanism is used only as a
+  post-hoc validation label.
+- **Theorem 1**: under the global null, `chi2_pool => chi2_{k-1}`, giving the
+  analytic level-alpha threshold `v_alpha = sqrt(chi2_{k-1,1-alpha}/(k-1))`
+  (no simulation needed).
+- **Theorem 2**: under a common alternative `q' != q`,
+  `chi2_pool => chi2'_{k-1}(lambda)` with `lambda = m n Delta(q',q)`,
+  `Delta(q',q) = sum_i (q'_i - q_i)^2 / q_i`, giving an explicit detection
+  probability.
+- **Corollary 5**: for equicorrelated tests, the design effect
+  `DE = 1 + (m-1) rho` inflates the threshold to `sqrt(DE) v_alpha`, with
+  `rho` estimable from split halves.
 
-**Main finding.** In 300 independent runs, a planted signal with a misspecified null passes G1–G3 and an independent-sample replication check in all runs; only G4 removes it. A fixed effect-size cutoff V = sqrt(χ²/n) = 0.03 is not a fixed yardstick: its null expectation is sqrt((k−1)/n), so it accepts 100% of pure noise at k=256 and rejects 100% at k=9 for large n. A standardized replacement is calibrated over 16 designs.
-
-## Repository layout
-
-```
-src/       simulation and figure-generation scripts (pure Python standard library)
-results/   published result JSON files for all experiments
-figures/   the three submission figures, as SVG and vector PDF
-manuscript/ the typeset submission PDF, its LaTeX source and figure PDFs, an early Markdown draft, and a detailed submission note
-data/      a 20,000-address sample from the Milk Sad weak-PRNG dataset
-tools/     SVG → vector PDF conversion helper
-```
+The level-alpha threshold depends only on `(k, alpha)`: at alpha 0.05 it is
+1.0724 (k=256), 1.2909 (k=16), 1.3923 (k=9).
 
 ## Reproduction
 
-Python 3.8+ with the standard library only for the simulations. From the repository root:
+Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
+From the repository root:
+
+```bash
+python src/vn_feasibility.py           # V_diag feasibility: AUC, power, stress tests
+python src/simulation_revised.py       # detection boundary vs four comparators
+python src/dependence_correction.py    # design-effect correction, rho estimation
+python src/realdata_vdiag_case.py      # end-to-end real-data case (Milk Sad keys)
+```
+
+Each script writes its result JSON to `results/`. On a fixed seed the
+re-running output is byte-for-byte identical to the committed result; see
+`manuscript/reproduction_report.html` for the verification record.
+
+### Real-data case data layout
+
+`src/realdata_vdiag_case.py` reads two input files relative to the workspace
+root (`ROOT.parent/data/milksad_data_official/data/...`), where `ROOT` is this
+repository directory. After cloning, place the two bundled files accordingly:
+
+```
+<parent-of-repo>/data/milksad_data_official/data/brainwallet/direct_others/
+    brainwallet_victim_keys_brainwallet_other_raw_secp256k1_hex_sorted.txt
+<parent-of-repo>/data/milksad_data_official/data/MT19937__bx_pattern/BIP39/256bit/
+    victim_addresses_bitcoin_256bit_key_bloom2025_11_19__mt_bx_bip39_no_prng_offsets_sorted_collection.txt
+```
+
+Copies of both files are bundled under `data/milksad_data_official/` in this
+repository; copy them to the layout above before running the real-data script.
+The CSPRNG control is generated in-memory (`os.random.randbytes`), no data file
+needed.
+
+### Earlier four-gate simulation (background)
 
 ```bash
 python src/exp1_g2_vs_replication.py      # E1: split-half vs independent replication
 python src/exp2_v_calibration.py          # E2: V_norm threshold calibration
 python src/exp3_dependence_robustness.py  # E3: dependence robustness (BH / BY / max-T)
 python src/SC_figure2_points.py           # replay E1 random stream for Figure 2 points
-python src/SC_build_figures.py            # rebuild Figures 2–3 as SVG
+python src/SC_build_figures.py            # rebuild Figures 2-3 as SVG
 ```
-
-All simulations use fixed seed `20261205`; E1 and the figure rebuilds have been verified to reproduce the committed results byte-for-byte. E2 and E3 are heavier (E2 spans 16 designs with 30–200 null replications each) and take several minutes.
-
-For the vector PDFs, install `svglib` and `reportlab`, then run `python tools/svg_to_pdf.py`.
-
-The typeset submission is `manuscript/manuscript.pdf` (5 pages, IMS `imsart` class, `\documentclass[sts]{imsart}`). Its source is `manuscript/manuscript.tex`; recompiling requires `imsart.cls`/`imsart.sty` from the IMS Statistical Science template repository (`vtex-soft/texsupport.ims-sts`) placed alongside the source, plus a TeX engine such as tectonic. The three figure PDFs it includes are under `manuscript/figures/`. The `Statement on AI use` section is placed immediately before the bibliography, as required by the IMS policy effective 8 November 2026.
 
 ## Data
 
-`data/BX_CLUSTER_ADDRESSES.sample.txt` contains 20,000 addresses (a head sample of the 227,294-address BX cluster). This is sufficient for the dependence probe in E3, which reads at most 20,000 addresses and falls back to the sample automatically.
+- `data/BX_CLUSTER_ADDRESSES.sample.txt`: 20,000-address head sample from the
+  Milk Sad BX cluster (used by the earlier E3 dependence probe).
+- `data/milksad_data_official/`: the two input files for the reformulated
+  paper's real-data case, as described above.
 
-To reproduce the full real-data check in Section 6 of the manuscript, download the complete Milk Sad dataset from `git.distrust.co/milksad/data` (`BX_CLUSTER_ADDRESSES.txt`, 227,294 addresses) and place it in `data/BX_CLUSTER_ADDRESSES.txt`. The script `src/prng_fourgate_full.py` uses the full file when present.
+For the full real-data check in the earlier paper, download the complete Milk
+Sad dataset from `git.distrust.co/milksad/data` (227,294 addresses) and place
+it in `data/BX_CLUSTER_ADDRESSES.txt`.
 
 ## License
 
