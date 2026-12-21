@@ -1,0 +1,561 @@
+{
+ "meta": {
+  "experiment": "revised simulation: detection boundary + FPR control + comparators + noise levels",
+  "seed": 20261205,
+  "K": 16,
+  "M": 30,
+  "R": 150,
+  "alpha": 0.05,
+  "q_assumed": "uniform 1/k",
+  "statistic_A": "V_diag = sqrt(chi2_pool/(k-1)), pooled counts vs assumed q",
+  "evaluation": "threshold calibrated on negative class to FPR=alpha; TPR compared on positive class; AUC rank-based",
+  "comparators": {
+   "pooled_vdiag": "本方案 common-mode / 胖坑降噪",
+   "max_single_v": "残差诊断：任一检验 V_norm 最大",
+   "frac_sig": "BH 前 p<0.05 检验比例",
+   "split_half_stab": "G2 稳定性筛选：残差两半方向一致且显著的比例",
+   "bh_reject": "BH-FDR 至少拒绝一个（高维筛选实践层）"
+  },
+  "noise_dims": {
+   "N_GRID": [
+    200,
+    600,
+    1200
+   ],
+   "ETA_GRID": [
+    0.0,
+    0.15,
+    0.3
+   ]
+  },
+  "mis_types": [
+   "systematic",
+   "heterogeneous",
+   "partial"
+  ],
+  "theta_grid": [
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "noise_grid": {
+  "n200_eta0.0": {
+   "pooled_vdiag": {
+    "threshold": 1.318,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.5526,
+    "FPR": 0.0533,
+    "TPR": 0.2,
+    "AUC": 0.7473
+   },
+   "frac_sig": {
+    "threshold": 0.1333,
+    "FPR": 0.08,
+    "TPR": 0.38,
+    "AUC": 0.8057
+   },
+   "split_half_stab": {
+    "threshold": 0.1,
+    "FPR": 0.1067,
+    "TPR": 0.46,
+    "AUC": 0.7873
+   },
+   "bh_reject": {
+    "threshold": 0.0,
+    "FPR": 1.0,
+    "TPR": 1.0,
+    "AUC": 0.5833
+   }
+  },
+  "n200_eta0.15": {
+   "pooled_vdiag": {
+    "threshold": 1.2845,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 0.9997
+   },
+   "max_single_v": {
+    "threshold": 1.5804,
+    "FPR": 0.05,
+    "TPR": 0.1467,
+    "AUC": 0.6906
+   },
+   "frac_sig": {
+    "threshold": 0.1333,
+    "FPR": 0.1167,
+    "TPR": 0.46,
+    "AUC": 0.7646
+   },
+   "split_half_stab": {
+    "threshold": 0.1333,
+    "FPR": 0.06,
+    "TPR": 0.2933,
+    "AUC": 0.745
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.0767,
+    "TPR": 0.2,
+    "AUC": 0.5617
+   }
+  },
+  "n200_eta0.3": {
+   "pooled_vdiag": {
+    "threshold": 1.314,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.6526,
+    "FPR": 0.05,
+    "TPR": 0.08,
+    "AUC": 0.6144
+   },
+   "frac_sig": {
+    "threshold": 0.1667,
+    "FPR": 0.0833,
+    "TPR": 0.26,
+    "AUC": 0.6795
+   },
+   "split_half_stab": {
+    "threshold": 0.1333,
+    "FPR": 0.1133,
+    "TPR": 0.2733,
+    "AUC": 0.6909
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.1267,
+    "TPR": 0.2267,
+    "AUC": 0.55
+   }
+  },
+  "n600_eta0.0": {
+   "pooled_vdiag": {
+    "threshold": 1.3016,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.5378,
+    "FPR": 0.05,
+    "TPR": 0.7267,
+    "AUC": 0.9524
+   },
+   "frac_sig": {
+    "threshold": 0.1,
+    "FPR": 0.17,
+    "TPR": 0.9933,
+    "AUC": 0.9954
+   },
+   "split_half_stab": {
+    "threshold": 0.1,
+    "FPR": 0.1033,
+    "TPR": 0.98,
+    "AUC": 0.9899
+   },
+   "bh_reject": {
+    "threshold": 0.0,
+    "FPR": 1.0,
+    "TPR": 1.0,
+    "AUC": 0.8233
+   }
+  },
+  "n600_eta0.15": {
+   "pooled_vdiag": {
+    "threshold": 1.3172,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.8048,
+    "FPR": 0.05,
+    "TPR": 0.06,
+    "AUC": 0.7588
+   },
+   "frac_sig": {
+    "threshold": 0.2,
+    "FPR": 0.0867,
+    "TPR": 0.8667,
+    "AUC": 0.9607
+   },
+   "split_half_stab": {
+    "threshold": 0.1667,
+    "FPR": 0.1233,
+    "TPR": 0.8333,
+    "AUC": 0.9418
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.3167,
+    "TPR": 0.7533,
+    "AUC": 0.7183
+   }
+  },
+  "n600_eta0.3": {
+   "pooled_vdiag": {
+    "threshold": 1.3592,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.887,
+    "FPR": 0.05,
+    "TPR": 0.0067,
+    "AUC": 0.6131
+   },
+   "frac_sig": {
+    "threshold": 0.3,
+    "FPR": 0.0733,
+    "TPR": 0.3933,
+    "AUC": 0.8244
+   },
+   "split_half_stab": {
+    "threshold": 0.2667,
+    "FPR": 0.0533,
+    "TPR": 0.32,
+    "AUC": 0.7963
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.4767,
+    "TPR": 0.7133,
+    "AUC": 0.6183
+   }
+  },
+  "n1200_eta0.0": {
+   "pooled_vdiag": {
+    "threshold": 1.27,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.5797,
+    "FPR": 0.05,
+    "TPR": 0.9733,
+    "AUC": 0.9888
+   },
+   "frac_sig": {
+    "threshold": 0.1333,
+    "FPR": 0.0633,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "split_half_stab": {
+    "threshold": 0.1,
+    "FPR": 0.1133,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.0633,
+    "TPR": 1.0,
+    "AUC": 0.9683
+   }
+  },
+  "n1200_eta0.15": {
+   "pooled_vdiag": {
+    "threshold": 1.4168,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 2.0591,
+    "FPR": 0.05,
+    "TPR": 0.06,
+    "AUC": 0.6598
+   },
+   "frac_sig": {
+    "threshold": 0.2333,
+    "FPR": 0.0933,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "split_half_stab": {
+    "threshold": 0.2,
+    "FPR": 0.13,
+    "TPR": 1.0,
+    "AUC": 0.9999
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.5,
+    "TPR": 1.0,
+    "AUC": 0.75
+   }
+  },
+  "n1200_eta0.3": {
+   "pooled_vdiag": {
+    "threshold": 1.5569,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 2.1751,
+    "FPR": 0.05,
+    "TPR": 0.0,
+    "AUC": 0.5543
+   },
+   "frac_sig": {
+    "threshold": 0.3667,
+    "FPR": 0.1033,
+    "TPR": 1.0,
+    "AUC": 0.9971
+   },
+   "split_half_stab": {
+    "threshold": 0.3667,
+    "FPR": 0.0633,
+    "TPR": 0.9333,
+    "AUC": 0.9831
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.5133,
+    "TPR": 1.0,
+    "AUC": 0.7433
+   }
+  }
+ },
+ "misspec_types": {
+  "systematic": {
+   "pooled_vdiag": {
+    "threshold": 1.3166,
+    "FPR": 0.0533,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.54,
+    "FPR": 0.0533,
+    "TPR": 0.9533,
+    "AUC": 0.9887
+   },
+   "frac_sig": {
+    "threshold": 0.1,
+    "FPR": 0.1667,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "split_half_stab": {
+    "threshold": 0.1,
+    "FPR": 0.0867,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "bh_reject": {
+    "threshold": 0.0,
+    "FPR": 1.0,
+    "TPR": 1.0,
+    "AUC": 0.9633
+   }
+  },
+  "heterogeneous": {
+   "pooled_vdiag": {
+    "threshold": 1.3166,
+    "FPR": 0.0533,
+    "TPR": 0.0133,
+    "AUC": 0.5432
+   },
+   "max_single_v": {
+    "threshold": 1.54,
+    "FPR": 0.0533,
+    "TPR": 0.9733,
+    "AUC": 0.9919
+   },
+   "frac_sig": {
+    "threshold": 0.1,
+    "FPR": 0.1667,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "split_half_stab": {
+    "threshold": 0.1,
+    "FPR": 0.0867,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "bh_reject": {
+    "threshold": 0.0,
+    "FPR": 1.0,
+    "TPR": 1.0,
+    "AUC": 0.9667
+   }
+  },
+  "partial": {
+   "pooled_vdiag": {
+    "threshold": 1.3166,
+    "FPR": 0.0533,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.54,
+    "FPR": 0.0533,
+    "TPR": 0.86,
+    "AUC": 0.9721
+   },
+   "frac_sig": {
+    "threshold": 0.1,
+    "FPR": 0.1667,
+    "TPR": 1.0,
+    "AUC": 0.9971
+   },
+   "split_half_stab": {
+    "threshold": 0.1,
+    "FPR": 0.0867,
+    "TPR": 0.9933,
+    "AUC": 0.9958
+   },
+   "bh_reject": {
+    "threshold": 0.0,
+    "FPR": 1.0,
+    "TPR": 1.0,
+    "AUC": 0.91
+   }
+  }
+ },
+ "theta_gradient": {
+  "0.02": {
+   "pooled_vdiag": {
+    "threshold": 1.3159,
+    "FPR": 0.05,
+    "TPR": 0.5067,
+    "AUC": 0.8617
+   },
+   "max_single_v": {
+    "threshold": 1.9716,
+    "FPR": 0.05,
+    "TPR": 0.0,
+    "AUC": 0.3134
+   },
+   "frac_sig": {
+    "threshold": 0.2,
+    "FPR": 0.0833,
+    "TPR": 0.0067,
+    "AUC": 0.3483
+   },
+   "split_half_stab": {
+    "threshold": 0.1667,
+    "FPR": 0.0967,
+    "TPR": 0.0133,
+    "AUC": 0.3362
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.47,
+    "TPR": 0.1133,
+    "AUC": 0.3217
+   }
+  },
+  "0.05": {
+   "pooled_vdiag": {
+    "threshold": 1.3159,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.9716,
+    "FPR": 0.05,
+    "TPR": 0.0,
+    "AUC": 0.4262
+   },
+   "frac_sig": {
+    "threshold": 0.2,
+    "FPR": 0.0833,
+    "TPR": 0.1667,
+    "AUC": 0.6236
+   },
+   "split_half_stab": {
+    "threshold": 0.1667,
+    "FPR": 0.0967,
+    "TPR": 0.1733,
+    "AUC": 0.5926
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.47,
+    "TPR": 0.26,
+    "AUC": 0.395
+   }
+  },
+  "0.1": {
+   "pooled_vdiag": {
+    "threshold": 1.3159,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.9716,
+    "FPR": 0.05,
+    "TPR": 0.0533,
+    "AUC": 0.7393
+   },
+   "frac_sig": {
+    "threshold": 0.2,
+    "FPR": 0.0833,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "split_half_stab": {
+    "threshold": 0.1667,
+    "FPR": 0.0967,
+    "TPR": 0.9933,
+    "AUC": 0.9986
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.47,
+    "TPR": 0.9933,
+    "AUC": 0.7617
+   }
+  },
+  "0.2": {
+   "pooled_vdiag": {
+    "threshold": 1.3159,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "max_single_v": {
+    "threshold": 1.9716,
+    "FPR": 0.05,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "frac_sig": {
+    "threshold": 0.2,
+    "FPR": 0.0833,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "split_half_stab": {
+    "threshold": 0.1667,
+    "FPR": 0.0967,
+    "TPR": 1.0,
+    "AUC": 1.0
+   },
+   "bh_reject": {
+    "threshold": 1.0,
+    "FPR": 0.47,
+    "TPR": 1.0,
+    "AUC": 0.765
+   }
+  }
+ }
+}
