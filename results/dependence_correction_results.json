@@ -1,0 +1,45 @@
+{
+  "k": 16,
+  "m": 30,
+  "alpha": 0.05,
+  "crit": 24.9958,
+  "seed": 20261205,
+  "results": [
+    {
+      "rho": 0.0,
+      "design_effect_pred": 1.0,
+      "chi2_pool_mean": 14.973,
+      "chi2_pool_mean_pred": 15.0,
+      "fpr_raw": 0.0498,
+      "fpr_corrected": 0.0498,
+      "rho_hat_split_half": 0.0041
+    },
+    {
+      "rho": 0.3,
+      "design_effect_pred": 9.7,
+      "chi2_pool_mean": 145.714,
+      "chi2_pool_mean_pred": 145.5,
+      "fpr_raw": 1.0,
+      "fpr_corrected": 0.0524,
+      "rho_hat_split_half": 0.3195
+    },
+    {
+      "rho": 0.6,
+      "design_effect_pred": 18.4,
+      "chi2_pool_mean": 276.134,
+      "chi2_pool_mean_pred": 276.0,
+      "fpr_raw": 1.0,
+      "fpr_corrected": 0.0499,
+      "rho_hat_split_half": 0.6073
+    },
+    {
+      "rho": 0.9,
+      "design_effect_pred": 27.1,
+      "chi2_pool_mean": 405.914,
+      "chi2_pool_mean_pred": 406.5,
+      "fpr_raw": 1.0,
+      "fpr_corrected": 0.0493,
+      "rho_hat_split_half": 0.8941
+    }
+  ]
+}
