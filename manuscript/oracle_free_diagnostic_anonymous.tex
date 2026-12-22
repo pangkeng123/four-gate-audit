@@ -1,0 +1,915 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath,amsthm,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[round]{natbib}
+\setcitestyle{aysep={,}}
+\usepackage{setspace}
+\usepackage[margin=1in]{geometry}
+\doublespacing
+\setlength{\emergencystretch}{2em}
+
+\title{An oracle-free diagnostic for null-distribution misspecification}
+\author{Anonymous}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In large-scale screening, false-discovery-rate control presupposes a correct
+null distribution, yet diagnosing misspecification of that distribution has
+largely been neglected: existing checks either assume the null is correct or
+require the true data-generating mechanism, and hence cannot help an
+investigator who does not already know what went wrong.
+
+We propose a general and oracle-free diagnostic for null-distribution
+misspecification. All that is needed is the observed cell counts and the null
+distribution the investigator actually assumed; no knowledge of the true
+generating mechanism, and no oracle information, enters the statistic. Pooling
+standardized residuals across tests cancels sparse signals of mixed direction
+while accumulating a systematic, aligned misspecification.
+
+We prove that under the global null the pooled statistic converges to
+$\chi^2_{k-1}$, yielding the analytic level-$\alpha$ threshold
+$v_\alpha=\sqrt{\chi^2_{k-1,\,1-\alpha}/(k-1)}$ without simulation, and that
+under a common alternative it converges to a noncentral $\chi^2_{k-1}$ with
+noncentrality $\lambda=mn\Delta(q',q)$, giving an explicit detection
+probability. For equicorrelated tests an estimable design-effect correction
+restores level-$\alpha$ control.
+
+At a matched false-positive rate the diagnostic attains $\mathrm{AUC}=1.00$
+even with $30\%$ interfering sparse tests, with $99\%$ detection at
+$\theta=0.05$ and $100\%$ at $\theta\ge0.10$; analytic power agrees with
+simulation. On 57 public weak cryptographic keys the
+diagnostic flags the assumed uniform null under all three categorizations
+($V_{\mathrm{diag}}=5.92,6.10,5.74$ against thresholds $1.07,1.29,1.39$), while
+CSPRNG and hashed-address controls remain unflagged. A flag warns that the
+assumed null is unreliable but does not replace investigation of its source.
+\end{abstract}
+
+\noindent\textbf{Keywords:} chi-square goodness-of-fit; multiple testing;
+noncentrality; null-distribution misspecification; oracle-free diagnostic.
+
+\section{Introduction}
+\label{sec:intro}
+
+When thousands of hypotheses are examined in a single study, chance alone
+produces results that look compelling. The standard defence is a sequence of
+checks: adjust for the number of tests \citep{ref7,ref8,ref2}, choose the
+reference distribution with care \citep{ref10,ref9,ref14,ref15,ref18}, require
+an effect large enough to matter, demand internal consistency, and, where
+possible, replicate in an independent sample \citep{ref5}. This machinery is now routine in
+genomic screening, high-throughput experiments and large-scale data mining, and
+its operating characteristics are well understood when the reference
+distribution against which each test is judged --- the null distribution ---
+is correctly specified.
+
+Every one of these checks, however, compares the data with a benchmark. A
+$p$-value is computed under an assumed null; an effect-size threshold is
+calibrated under an assumed null; a stability screen asks whether two halves
+agree under an assumed null; and replication asks whether the same pattern
+recurs when the same benchmark is used again. If the benchmark is wrong, all of
+them can certify a finding that is an artefact of the wrong benchmark. In
+a preliminary simulation (300 runs per scenario), a planted false signal
+cleared multiplicity correction, stability, effect size and an independent
+replication check in every run. This failure mode is not subtle in
+retrospect, but it is easy to miss in practice, because the checks are designed
+to detect departures from a null they take for granted.
+
+However, the particular needs of diagnosing null-distribution misspecification
+have largely been neglected: many existing checks either presuppose the correct
+null or require knowledge of the true data-generating mechanism, and thus cannot
+help an investigator who does not already know what went wrong.
+Empirical-null methods estimate the null from the data \citep{ref10,ref14}, but
+their key ingredient --- the estimated proportion of true nulls
+\citep{ref9,ref15,ref18} --- is fragile under dependence: in our equicorrelated
+simulation the estimate fell to $0.65$ at $\rho=0.9$ even with no signal
+(Section~\ref{sec:scope}). Mechanism-level checks work only when the analyst already knows the generating
+mechanism; they are oracle procedures in the sense that they use information the
+analyst certifying a finding does not possess.
+Replication, the most expensive check in the sequence, does not repair this: a
+wrong null replicated in an independent sample is still a wrong null.
+
+Our goal is to introduce an oracle-free diagnostic with the same plug-and-play
+simplicity as a goodness-of-fit test \citep{ref17} but tailored to the
+high-dimensional screening setting, by pooling standardized residuals across tests so that
+sparse signals cancel while systematic misspecification accumulates. The
+diagnostic requires only the observed cell counts from each test and the null
+distribution the investigator actually assumed; no knowledge of the true
+generating mechanism, and no oracle information, enters the statistic. The
+construction exploits a structural difference between the two explanations for
+a large discrepancy: a genuine effect is typically sparse and directionally
+mixed across the family, whereas a shared, aligned misspecification acts on
+every test that uses the same null in a common direction. Pooling therefore denoises: it cancels the
+former and accumulates the latter. Unlike higher criticism and related tests
+designed to detect sparse, heterogeneous alternatives \citep{ref13}, the pooled
+statistic targets systematic deviation shared by the whole family.
+
+What distinguishes the diagnostic from a heuristic screen is that it comes
+with analytic results. First, the pooled statistic is exactly Pearson's
+chi-square statistic on the pooled counts \citep{ref17}, so under the global null it
+converges to $\chi^2_{k-1}$ and the level-$\alpha$ critical value is the
+analytic quantile $v_\alpha=\sqrt{\chi^2_{k-1,\,1-\alpha}/(k-1)}$, a
+deterministic function of $(k,\alpha)$ requiring no simulation. Second, under a
+common alternative it converges to a noncentral $\chi^2_{k-1}$ with
+noncentrality $\lambda=mn\Delta(q',q)$, where $\Delta$ is the scale-free Pearson
+divergence between the true and assumed nulls; the detection probability is
+then an explicit function of $\lambda$. The detection boundary is therefore a
+theorem rather than a simulation finding. Third, for equicorrelated tests an
+estimable design-effect correction restores level-$\alpha$ control, with the
+correlation estimated from the two half-family residual vectors rather than
+assumed. A logarithmic inflation factor of the kind used for arbitrary
+dependence in multiple testing \citep{ref8} is insufficient here: common-mode dependence
+inflates the pooled variance at rate $m\rho$, faster than $\log m$.
+
+The validation is designed to test these analytic predictions rather than to
+demonstrate that a deliberately wrong null fails. At a matched false-positive
+rate of $0.05$, the diagnostic attains $\mathrm{AUC}=1.00$ in every cell of a
+noise grid with up to $30\%$ direction-balanced sparse real signal, while four
+alternatives --- a max-$V$ residual check, the fraction of significant tests,
+a split-half stability screen and BH-FDR --- degrade as the interfering signal
+grows; in a separate strength sweep, detection is $99\%$ at $\theta=0.05$ and
+$100\%$ at $\theta\ge0.10$ (Section~\ref{sec:algorithm}). As an illustration, we compute the
+diagnostic on a public high-dimensional data set of weak cryptographic keys,
+where the assumed uniform null is flagged under all three categorizations while
+matched CSPRNG and hashed-address controls are not. The flag is a warning about
+the assumed null, not a repaired model: locating and correcting the source
+still requires subject-matter investigation.
+
+The paper proceeds as follows. Section~\ref{sec:motivating} introduces a
+key-audit example that motivates the diagnostic and to which we return after
+the theory is established. Sections~\ref{sec:setting} and~\ref{sec:pooled}
+state the identifiability problem, fix notation and define the
+pooled statistic; the reference distribution, detection boundary and
+dependence correction are then established in
+Theorems~\ref{thm:null}--\ref{thm:power} and Corollary~\ref{cor:dependence}. Section~\ref{sec:algorithm}
+gives the decision rules and Section~\ref{sec:impl} discloses every quantity
+that enters the computation. Section~\ref{sec:scope} states the scope of the
+claim and Section~\ref{sec:validation} makes precise how the true mechanism is
+used only as a validation label. Sections~\ref{sec:realdata} and~\ref{sec:sim}
+provide the real-data illustration and the simulation study, respectively.
+Section~\ref{sec:conclusions} answers the opening question and discusses
+extensions, and Section~\ref{sec:availability} records the data and code used
+to reproduce all numerical results.
+
+\section{Motivating example}
+\label{sec:motivating}
+
+To fix ideas, consider a screening problem that arises in the audit of
+cryptographic key material. A public disclosure releases 57 raw secp256k1
+private keys --- the pre-hash generation material, not the derived addresses.
+An analyst who examines such material without suspecting how it was produced
+would take the natural null for each byte to be uniform on $\{0,\ldots,255\}$
+and would then screen the material for positions at which the observed bytes
+depart from that null. There are $m=32$ positions, each with $k=256$ cells, so
+the screening family is high-dimensional and must be multiplicity-corrected.
+The question we pose is prior to the screening itself: is the uniform null
+against which all 32 positions are judged compatible with the observed counts?
+
+The answer is not visible from a single position in the way one might hope.
+Counting the 57 keys at each byte position, the value zero occurs in $44$ of
+$57$ keys ($77.2\%$) at positions $0$--$2$ and in $45$ of $57$ ($78.9\%$) at
+position $3$, against the $1/256\approx0.39\%$ predicted by uniformity; the
+excess then decays ($29/57=50.9\%$ at position $4$, $5/57=8.8\%$ at position
+$7$) and the later positions are close to uniform. These are raw observed
+counts --- the 57 pre-hash keys parsed as 64-character hexadecimal strings, with
+no sampling, no preprocessing and no use of the keys' provenance --- so every
+number here is available to the analyst before any mechanism is assumed. An
+analyst can always report a large discrepancy at one
+position and attach a small $p$-value to it. But that discrepancy has two
+observationally identical explanations: either something real has made byte
+zero genuinely more likely at those positions, or the null used to judge every
+position is simply wrong. A statistic computed from one position cannot
+distinguish the two, because both enter through the same residuals
+$c_i-nq_i$. The same ambiguity survives the usual remedies. A stability check
+on two halves of the material reproduces the discrepancy because the wrong
+null is used in both halves; an independent sample of the same kind of material
+reproduces it because the same wrong null is used again.
+
+The practical consequence is that a family-level decision is needed before
+individual findings are certified. If the uniform null is wrong for this
+family, every $p$-value in the screening inherits the error, and multiplicity
+correction cannot repair a systematically invalid family. What is needed is a check that uses the fact that the anomaly is
+common to many positions and aligned in the same direction --- a pattern that a
+misspecified null produces but a sparse real effect generally does not. In
+Section~\ref{sec:pooled} we define such a check; in
+Theorems~\ref{thm:null} and~\ref{thm:power} we derive its reference
+distribution and detection boundary; and in Section~\ref{sec:realdata} we
+return to these 57 keys and compute the diagnostic against the analytic
+threshold. The generating mechanism of the keys is not used in any of these
+computations; the diagnostic only reports that the assumed uniform null is
+incompatible with the observed bytes, and identifying the source of that
+incompatibility is left to subject-matter investigation.
+
+\section{An oracle-free diagnostic for null-distribution misspecification}
+
+\subsection{Setting and the identifiability problem}
+\label{sec:setting}
+
+Consider $m$ simultaneous goodness-of-fit tests. Test $j$ yields counts
+$c^{(j)}=(c^{(j)}_1,\ldots,c^{(j)}_k)$ on $k$ cells from $n$ observations,
+and is judged against an assumed null distribution
+$q^{(j)}=(q^{(j)}_1,\ldots,q^{(j)}_k)$. In the simulation and real-data studies of
+Sections~\ref{sec:sim} and~\ref{sec:realdata}, the assumed null is uniform,
+$q^{(j)}_i=1/k$; the theory below is stated for a common assumed null $q$.
+
+For a single test, a large discrepancy between $c^{(j)}$ and $nq^{(j)}$ has
+two observationally identical explanations: a real effect has moved the
+sampling probabilities away from $q^{(j)}$, or the distribution actually
+generating the data is not $q^{(j)}$ at all. Both enter through the same
+residuals $c^{(j)}_i-nq^{(j)}_i$, so no statistic computed from that test can
+separate them. This is the identifiability problem that motivates the
+diagnostic. A check that needs the true generating distribution to resolve it
+is an \emph{oracle} procedure: it uses information the analyst certifying the
+finding does not possess. Requiring replication does not by itself remove the
+problem: a discrepancy created solely by a wrong null is reproduced in an
+independent sample drawn under the same mechanism.
+
+What separates a genuine effect from a misspecified null is not the size or
+the stability of one discrepancy, but its behaviour \emph{across the family}
+of tests. A real effect is typically sparse and directionally mixed across
+the family. A shared, aligned misspecification, by contrast, acts on every
+test that uses the same null in a common direction. This is the regime the
+diagnostic targets; Section~\ref{sec:scope} makes explicit the cases it
+cannot separate.
+
+\subsection{The pooled statistic}
+\label{sec:pooled}
+
+Assume a common assumed null $q=(q_1,\ldots,q_k)$, shared by all tests in the
+family. Define the standardized residual of test $j$ on cell $i$,
+\begin{equation}
+r^{(j)}_i=\frac{c^{(j)}_i-nq_i}{\sqrt{nq_i}},
+\end{equation}
+so that, under the assumed null, $E[r^{(j)}_i]=0$ and
+$\mathrm{Var}(r^{(j)}_i)\approx1$. Let
+\begin{equation}
+R_i=\frac{1}{\sqrt{m}}\sum_{j=1}^{m}r^{(j)}_i
+=\frac{\sum_{j=1}^{m}c^{(j)}_i-mnq_i}{\sqrt{mnq_i}},
+\qquad
+\chi^2_{\mathrm{pool}}=\sum_{i=1}^{k}R_i^2,
+\qquad
+V_{\mathrm{diag}}=\sqrt{\frac{\chi^2_{\mathrm{pool}}}{k-1}}.
+\end{equation}
+Equivalently, $\chi^2_{\mathrm{pool}}$ is the Pearson chi-square statistic
+computed from the pooled counts $\sum_j c^{(j)}_i$ against the expected
+counts $mnq_i$. Under the global null, the $R_i$ are asymptotically standard
+normal subject to the single linear constraint $\sum_i\sqrt{q_i}\,R_i=0$
+(which reduces to $\sum_i R_i=0$ when $q$ is uniform, since then $q_i$ is
+constant), so $\chi^2_{\mathrm{pool}}\approx\chi^2_{k-1}$ and
+$V_{\mathrm{diag}}\approx1$; the null mean of $V_{\mathrm{diag}}$ is
+approximately $1-1/(4(k-1))$ \citep{ref12}. This distributional statement is
+formalized, and its consequence for the threshold made explicit, in
+Theorem~\ref{thm:null}.
+
+The behaviour under the two competing explanations differs sharply. If the
+assumed null is wrong and the true cell probabilities are $q'$, then
+$r^{(j)}_i=\delta_i+\varepsilon^{(j)}_i$ with
+$\delta_i=\sqrt{n}\,(q'_i-q_i)/\sqrt{q_i}$ the same for every $j$, so that
+$R_i=\sqrt{m}\,\delta_i+\bar\varepsilon_i$. It is cleaner to separate the
+effect size from the sample size: define the scale-free Pearson divergence
+\begin{equation}
+\Delta(q',q)=\sum_{i=1}^{k}\frac{(q'_i-q_i)^2}{q_i},
+\end{equation}
+so that $\sum_i\delta_i^2=n\Delta$ and the pooled statistic acquires a
+noncentrality proportional to $mn\Delta$. Theorem~\ref{thm:power} gives the
+exact distribution and the detection probability in terms of $\Delta$;
+$mn\Delta$ grows linearly in the number of tests, which is why a common-mode
+misspecification is eventually detected. If instead a fraction $\pi_1<1$ of
+the tests carry a genuine effect whose directions are not systematically
+aligned, then $\sum_j r^{(j)}_i=O(\sqrt{m})$ rather than $O(m)$, and
+$\chi^2_{\mathrm{pool}}$ stays of order one. Pooling is therefore a denoising
+operation: it cancels sparse, directionally mixed signals and accumulates the
+common-mode component. We refer to this as the pooled, or common-mode, diagnostic.
+
+Theorems~\ref{thm:null} and~\ref{thm:power} are stated for a common assumed
+null $q$, which covers the simulation and real-data studies below. Distinct
+assumed nulls $q^{(j)}$ would require a different variance normalization and a
+corresponding re-derivation of the reference distribution, and are not treated
+here.
+
+Crucially, $V_{\mathrm{diag}}$ is computed entirely from the observed counts
+$\{c^{(j)}\}$ and the null $\{q^{(j)}\}$ the investigator actually used.
+Neither the true generating distribution nor any oracle information enters
+the statistic.
+
+\begin{theorem}[Null distribution and the analytic threshold]
+\label{thm:null}
+Suppose the global null holds: every test is generated from the assumed
+null $q$, so that the $c^{(j)}$ are independent multinomial counts with
+probabilities $q$, and let $N=mn\to\infty$. Then
+\begin{equation}
+\chi^2_{\mathrm{pool}}\;\Rightarrow\;\chi^2_{k-1}.
+\end{equation}
+Consequently, for any $\alpha\in(0,1)$, the level-$\alpha$ critical value is
+the analytic quantile
+\begin{equation}
+v_\alpha=\sqrt{\frac{\chi^2_{k-1,\,1-\alpha}}{k-1}},
+\end{equation}
+where $\chi^2_{k-1,\,1-\alpha}$ denotes the $(1-\alpha)$ quantile of the
+$\chi^2_{k-1}$ distribution, and the rule ``flag if
+$V_{\mathrm{diag}}>v_\alpha$'' has asymptotic false-alarm probability
+$\alpha$ under the global null. The value $v_\alpha$ is a deterministic
+function of $(k,\alpha)$ alone.
+\end{theorem}
+
+\begin{proof}
+Pool the counts across tests: $C_i=\sum_{j=1}^{m}c^{(j)}_i$. Because the
+$c^{(j)}$ are independent multinomials with a common $q$, their sum is
+multinomial, $C=(C_1,\ldots,C_k)\sim\mathrm{Multinomial}(N,q)$ with
+$N=mn$. Rearranging Equation~(2),
+$R_i=(C_i-Nq_i)/\sqrt{Nq_i}$, so $\chi^2_{\mathrm{pool}}=\sum_i R_i^2$ is
+exactly the Pearson statistic of the pooled multinomial $C$ against $Nq$.
+By the multivariate central limit theorem,
+$N^{-1/2}(C-Nq)\Rightarrow Z$ where $Z$ is Gaussian with covariance
+$\Sigma=\mathrm{diag}(q)-qq^{\top}$, which has rank $k-1$. The vector
+$R=(R_1,\ldots,R_k)$ equals $D^{-1/2}N^{-1/2}(C-Nq)$ with
+$D=\mathrm{diag}(q)$, hence $R\Rightarrow D^{-1/2}Z$, a singular Gaussian
+with covariance $D^{-1/2}\Sigma D^{-1/2}=I-\sqrt{q}\,\sqrt{q}^{\top}$. This
+is the orthogonal projector onto the $(k-1)$-dimensional subspace
+orthogonal to $\sqrt{q}=(\sqrt{q_1},\ldots,\sqrt{q_k})$, equivalently the
+single constraint $\sum_i\sqrt{q_i}\,R_i=0$. By Cochran's theorem the
+squared norm of a standard Gaussian restricted to a $(k-1)$-dimensional
+subspace has the $\chi^2_{k-1}$ distribution, giving
+$\chi^2_{\mathrm{pool}}=R^{\top}R\Rightarrow\chi^2_{k-1}$. The critical
+value follows by continuity of the $\chi^2_{k-1}$ distribution:
+$P_0(\chi^2_{\mathrm{pool}}>(k-1)v_\alpha^2)\to\alpha$ when
+$(k-1)v_\alpha^2=\chi^2_{k-1,\,1-\alpha}$. Since $\chi^2_{k-1,\,1-\alpha}$
+depends only on $k$ and $\alpha$, so does $v_\alpha$; no property of the
+true generating distribution and no simulation enters its computation.
+\end{proof}
+
+\begin{theorem}[Power under misspecification]
+\label{thm:power}
+Assume the same design but that every test is generated from a common
+alternative $q'\neq q$, with $N=mn\to\infty$. Then
+\begin{equation}
+\chi^2_{\mathrm{pool}}\;\Rightarrow\;\chi'^2_{k-1}(\lambda),
+\qquad
+\lambda \;=\; N\,\Delta(q',q)\;=\;mn\sum_{i=1}^{k}\frac{(q'_i-q_i)^2}{q_i},
+\end{equation}
+a noncentral chi-square with $k-1$ degrees of freedom and noncentrality
+$\lambda$. Hence the detection probability of the level-$\alpha$ rule is the
+analytic function
+\begin{equation}
+\pi(\lambda)\;=\;P\!\left(\chi'^2_{k-1}(\lambda)>\chi^2_{k-1,\,1-\alpha}\right),
+\end{equation}
+which is strictly increasing in $\lambda$, equals $\alpha$ at $\lambda=0$,
+and tends to $1$ as $\lambda\to\infty$. Under the bias design of the
+experiments, $q'_i=(1+\theta)/k$ on half the cells and $(1-\theta)/k$ on the
+other half, so $\Delta=\theta^2$ and $\lambda=mn\,\theta^2$.
+\end{theorem}
+
+\begin{proof}
+With $C\sim\mathrm{Multinomial}(N,q')$ the pooled counts, the same algebra
+gives $R_i=(C_i-Nq_i)/\sqrt{Nq_i}$ and
+$\chi^2_{\mathrm{pool}}=R^{\top}R$. Now
+$E[R_i]=\sqrt{N}\,(q'_i-q_i)/\sqrt{q_i}=\sqrt{m}\,\delta_i$, so the mean
+vector is $\mu=\sqrt{m}\,\delta$ with
+$\|\mu\|^2=m\sum_i\delta_i^2=N\Delta=\lambda$. The covariance of $R$ is still
+$D^{-1/2}\Sigma D^{-1/2}=I-\sqrt{q}\sqrt{q}^{\top}$ to first order: writing
+$q'=q+u$ with $\sum_i u_i=0$, the covariance of $N^{-1/2}(C-Nq)$ is
+$\mathrm{diag}(q')-q'q'^{\top}=\Sigma+O(\|u\|)$, and for a fixed alternative
+the $O(\|u\|)$ perturbation is dominated by the $O(N)$ mean shift in the
+quadratic form. Thus $R\Rightarrow N(\mu,\,P)$ with $P$ the same rank-$k-1$
+projector and $\mu$ in its range (since $\sqrt{q}^{\top}\mu=0$). By Cochran's
+theorem for a noncentral Gaussian, $R^{\top}R\Rightarrow\chi'^2_{k-1}(\lambda)$
+with $\lambda=\|\mu\|^2$. Substituting the critical value of
+Theorem~\ref{thm:null} gives $\pi(\lambda)$; monotonicity, $\pi(0)=\alpha$
+and $\pi(\lambda)\to1$ are standard properties of the noncentral chi-square.
+For the bias design, $\Delta=\sum_i(q'_i-q_i)^2/q_i=k\cdot(\theta/k)^2/(1/k)=\theta^2$.
+\end{proof}
+
+\begin{corollary}[Power values and agreement with simulation]
+\label{cor:power}
+For $k=16$, $m=30$, $n=1000$, $\alpha=0.05$ and $\theta=0.05$,
+$\lambda=mn\theta^2=75$ and $\pi=1.000$, consistent with the $0.99$ detection
+rate of the feasibility study (which used the calibrated threshold $1.83$
+rather than the analytic $1.29$); at $\theta=0.10$, $\lambda=300$ and
+$\pi=1.000$, matching $1.00$. At the weakest strength $\theta=0.02$,
+$\lambda=12$ and $\pi=0.55$, consistent with the $50.7\%$ found in the
+matched-FPR strength sweep. A direction-random (heterogeneous)
+misspecification has alternating signs in $q'_i-q_i$, so its common-mode
+$\Delta$ is near zero and $\pi$ is near $\alpha$; the $1.3\%$ detection in
+the matched-FPR study reflects the same cancellation.
+The theorem thus predicts the simulated power curve without simulation.
+\end{corollary}
+
+\begin{corollary}[Level-$\alpha$ values used below]
+\label{cor:values}
+For $\alpha=0.05$,
+$\chi^2_{15,\,0.95}=24.9958$ and $v_{0.05}=1.2909$ at $k=16$;
+$\chi^2_{8,\,0.95}=15.5073$ and $v_{0.05}=1.3923$ at $k=9$;
+$\chi^2_{255,\,0.95}=293.2478$ and $v_{0.05}=1.0724$ at $k=256$.
+These are the thresholds reported in the level-$\alpha$ rule of
+Section~\ref{sec:algorithm} and in the real-data application of
+Section~\ref{sec:realdata}. They are
+evaluated from the $\chi^2$ quantile in Theorem~\ref{thm:null}, not
+calibrated by simulation; the Youden-calibrated threshold is a separate,
+optional rule.
+\end{corollary}
+
+\begin{corollary}[Dependence correction]
+\label{cor:dependence}
+Theorems~\ref{thm:null}--\ref{thm:power} assume independent tests. Suppose
+instead the standardized residuals are equicorrelated with common pairwise
+correlation $\rho\in[0,1)$. Writing the common-factor decomposition
+$r^{(j)}_i=\sqrt{\rho}\,g_i+\sqrt{1-\rho}\,e^{(j)}_i$ with $g$ and the
+$e^{(j)}$ independent and in the constraint subspace, the pooled residual is
+$R_i=\sqrt{m\rho}\,g_i+\sqrt{1-\rho}\,\bar e_i$, so its variance is inflated
+by the design effect \citep{ref16}
+\begin{equation}
+\mathrm{DE}=1+(m-1)\rho,
+\qquad
+\frac{\chi^2_{\mathrm{pool}}}{\mathrm{DE}}\;\Rightarrow\;\chi'^2_{k-1}(\lambda/\mathrm{DE}).
+\end{equation}
+The level-$\alpha$ threshold is therefore corrected to
+$v_\alpha(\rho)=\sqrt{\mathrm{DE}}\,v_\alpha$, and the noncentrality is
+attenuated by the same factor. At $\rho=0$ this reduces to
+Theorems~\ref{thm:null}--\ref{thm:power}. The correlation is estimable from
+the data without any oracle input: let $c$ be the correlation between the
+two half-family pooled residual vectors (split the $m$ tests into halves of
+size $h=m/2$); then $c=h\rho/(h\rho+1-\rho)$, giving
+$\hat\rho=c/[h(1-c)+c]$. The detection probability under dependence is
+$\pi_\rho=\pi(\lambda/\mathrm{DE})$ with $\pi$ of
+Theorem~\ref{thm:power}.
+
+In a verification study ($k=16$, $m=30$, $R=8000$, seed 20261205), at
+$\rho=0,0.3,0.6,0.9$ the uncorrected $\chi^2_{\mathrm{pool}}$ means were
+$14.97,145.71,276.13,405.91$, matching the prediction $15\,\mathrm{DE}$;
+the false-alarm rate at the nominal threshold $24.9958$ rose from $0.050$
+to $1.000$, and returned to $0.050,0.052,0.050,0.049$ after multiplying by
+$\sqrt{\mathrm{DE}}$. The split-half estimates $\hat\rho$ were
+$0.004,0.320,0.607,0.894$, recovering the true values. A logarithmic inflation of the
+form $\sum_{j=1}^{m}1/j\approx\log m$ (the arbitrary-dependence factor of
+the sequential BH procedure) is conservative for the FDR but here is
+\emph{insufficient}: at $\rho=0.9$ it leaves false alarms near $0.47$,
+whereas the design-effect correction removes them. The reason is that
+common-mode dependence inflates the pooled variance at rate $m\rho$, faster
+than $\log m$; we therefore use the estimable design effect rather than the
+generic logarithmic factor.
+\end{corollary}
+
+\subsection{Algorithm and decision rule}
+\label{sec:algorithm}
+
+The diagnostic is applied to the family before individual findings are
+certified. The pipeline is as follows.
+
+\begin{enumerate}
+\item Register the family of $m$ tests and the assumed null $\{q^{(j)}\}$ before examining the data.
+\item Compute the counts $c^{(j)}$ and the standardized residuals $r^{(j)}_i$ of Equation~(1).
+\item Form $R_i$, $\chi^2_{\mathrm{pool}}$ and $V_{\mathrm{diag}}$ from Equation~(2).
+\item Compare $V_{\mathrm{diag}}$ with a threshold. Two rules are supported.
+\begin{itemize}
+\item \emph{Level-$\alpha$ rule.} Flag when
+$V_{\mathrm{diag}}>v_\alpha=\sqrt{\chi^2_{k-1,\,1-\alpha}/(k-1)}$, the
+analytic critical value of Theorem~\ref{thm:null}. For $k=16$ and
+$\alpha=0.05$ this gives $1.2909$ (Corollary~\ref{cor:values}).
+\item \emph{Calibrated rule.} Simulate the global null in the design at hand
+($(m,n,k)$) and choose the threshold maximizing Youden's $J=\mathrm{TPR}-\mathrm{FPR}$
+against a planted misspecification of the smallest strength considered
+scientifically relevant. In our demonstration ($k=16$, $m=30$, $n=1000$,
+$\theta=0.10$) this gave $V_{\mathrm{diag}}^{*}=1.83$, with $\mathrm{FPR}=0$ and $\mathrm{TPR}=1$.
+\end{itemize}
+Report which rule was used and the threshold value.
+\item \emph{If flagged:} treat every FDR-based claim from this family as unreliable until the provenance of $\{q^{(j)}\}$ is examined; do not substitute a data-derived null without a dependence-robust procedure (see Section~\ref{sec:scope}). \emph{If not flagged:} proceed with the ordinary sequence of gates.
+\end{enumerate}
+
+In the feasibility study the calibrated rule achieved $\mathrm{AUC}=1.000$
+for separating misspecified from correctly specified families, with zero false
+alarms when the null was correct, including when a sparse real signal was
+present; its detection was $99\%$ at $\theta=0.05$ and $100\%$ at
+$\theta\ge0.10$. For comparison, a naive rule that flags any single test with
+$V_{\mathrm{norm}}>1.63$ attained $\mathrm{AUC}=0.86$ and a false-alarm rate of
+$37\%$ under sparse real signals, because it mistakes a genuine effect for a
+misspecified null. Pooling is what removes that confound.
+
+\subsection{Implementation and parameter disclosure}
+\label{sec:impl}
+
+For reproducibility we state every quantity that enters the computation and
+distinguish it from quantities used only to label validation replicates.
+Table~\ref{tab:params} lists them with their status. The device is a
+closed-form statistic, not an iterative decomposition: there is no window, no
+iteration count, and no convergence criterion, and no bias component is
+estimated separately. Three points make this precise.
+
+First, no estimate $\hat\delta_i$ of the cell-level bias is formed. The
+common-mode residual $R_i$ is computed directly from the observed counts and
+the assumed null via Equation~(2); the decomposition
+$R_i=\sqrt{m}\,\delta_i+\bar\varepsilon_i$ in Equation~(3) is an explanatory
+identity used to derive the expectation, not a quantity the procedure fits.
+Second, the diagnostic is closed-form and non-iterative: Equations~(1)--(2)
+are evaluated once, so the only implementation choices are the category map
+$k$, the significance level $\alpha$, and the choice of threshold rule. Third,
+the level-$\alpha$ threshold is the analytic quantile
+$\sqrt{\chi^2_{k-1}(1-\alpha)/(k-1)}$, not a simulated cutoff; the
+Youden-calibrated threshold is an optional alternative and is reported
+explicitly whenever used. Consequently the procedure is fully specified by
+the observed counts, the assumed null and the three quantities below --- no
+oracle input and no hidden stabilization step.
+
+\begin{table}[t]
+\centering
+\caption{Parameters of the diagnostic. ``Statistic'' entries enter
+$V_{\mathrm{diag}}$ or its threshold on real data; ``validation-only''
+entries are fixed by the simulation design and are used to attach ROC labels,
+never as inputs to the statistic. Seeds fix reproducibility.}
+\label{tab:params}
+\begin{tabularx}{0.94\textwidth}{l c l X}
+\toprule
+Quantity & Value & Status & Role \\
+\midrule
+$m$ & data-determined & statistic & number of tests in the family \\
+$k$ & 256 / 16 / 9 & statistic & cells per test (byte / nibble / digit root) \\
+$n$ & data-determined & statistic & observations per test \\
+$\alpha$ & 0.05 & statistic & level for the analytic threshold \\
+threshold rule & analytic / calibrated & statistic & which rule of Section~\ref{sec:algorithm} is used \\
+$\theta$ & 0.02--0.15 & validation-only & planted misspecification strength \\
+$\eta$ & 0 / 0.15 / 0.30 & validation-only & fraction of tests with sparse real signal \\
+seed & 20261205 & reproducibility & fixes all simulated replicates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The distinction encoded in the ``status'' column is the operational form of
+the separation described in Section~\ref{sec:validation}: $\theta$ and $\eta$ are known in a
+simulation because the investigator designed it, and they are used solely to
+label a replicate as misspecified or correct when computing ROC, AUC and
+false-alarm rates. On real data neither is available and neither is required;
+the analyst supplies only the observed counts and the assumed null.
+
+\subsection{Scope of the claim}
+\label{sec:scope}
+
+Three limits are stated explicitly, because they define what an oracle-free
+diagnostic can and cannot deliver.
+
+First, the statistic is a \emph{warning}, not a repair. It signals that the
+family-level null is unreliable; it does not return a corrected null
+distribution. Identifying the source of the misspecification still requires
+subject-matter knowledge. We therefore do not claim a fully automated
+mechanism check, and the flag is a prompt to investigate rather than a
+substitute for it.
+
+Second, a genuine effect that is common to the entire family and aligned in
+one direction is observationally indistinguishable from a misspecified null:
+both produce a large common-mode component. This is an information limit, not
+an implementation defect, and no procedure working only from the observed
+counts and the assumed null can overcome it. In our validation a sparse set
+of unidirectional signals ($10\%$ of tests) did not trigger the diagnostic
+(false-alarm rate $0$), confirming that the limit is reached only when the
+effect is family-wide and coherent.
+
+Third, the diagnostic targets \emph{systematic, aligned} misspecification. If
+the wrong nulls point in different directions across tests, their residuals
+cancel on pooling: in the feasibility stress test with randomly oriented
+misspecification the detection rate was $8.5\%$. Such heterogeneous deviations
+do not create a systematic family-level failure of the FDR, so low power here
+is consistent with the intended scope. Dependence among tests is not an open
+item but a quantified limitation: Corollary~\ref{cor:dependence} gives the
+design-effect correction and an estimable $\hat\rho$. What that correction
+does \emph{not} remove is the fragility of naive empirical-null estimators
+under strong dependence, where $\pi_0$ estimation \citep{ref9,ref15,ref18} is
+biased downward (in our equicorrelated simulation, $\hat\pi_0$ fell to $0.65$
+at $\rho=0.9$ even with no signal). Our procedure therefore
+never obtains its null from an estimated $\pi_0$; it uses the analytic
+reference of Theorem~\ref{thm:null} with the dependence correction, which is
+why the false-alarm rate stays at $\alpha$ in the same regime.
+
+\subsection{Validation protocol: the true mechanism is used only as a label}
+\label{sec:validation}
+
+The distinction from an oracle procedure is made precise as follows. In the
+simulation study we know whether the assumed null matches the generating
+mechanism, and we use that knowledge \emph{only} to attach the label
+``misspecified'' or ``correct'' to each replicate when computing the ROC,
+AUC and false-alarm rates. The statistic $V_{\mathrm{diag}}$ itself never
+receives this label: its inputs are the observed counts and the investigator's
+assumed null, and it is computed in exactly the same way on real data, where
+the true mechanism is unknown. On real data the analyst acts on a flag by
+auditing the provenance of the assumed null, not by inserting an oracle value;
+the diagnostic reports only that the assumed null is incompatible with the
+observed counts, and any repair requires subject-matter investigation of
+where that null came from. This separation is what makes the procedure
+executable without knowing the generating mechanism.
+
+\subsection{Real-data application: end-to-end input--output demonstration}
+\label{sec:realdata}
+
+We illustrate the complete pipeline on a publicly available, genuinely
+high-dimensional data set for which the generating mechanism is unknown to
+the analyst. The data are the weak-key material released in the Milk Sad
+disclosure (CVE-2023-39910): 57 raw secp256k1 private keys, i.e.\ the
+\emph{pre-hash} generation material. An analyst who does not suspect weak
+PRNG generation would take the natural null for such material to be uniform
+on each byte, $q_i=1/k$. The question put to the diagnostic is therefore
+whether this assumed null is compatible with the observed bytes, before any
+FDR-based screening of the family is trusted.
+
+\paragraph{Input.} Each 32-byte key supplies $m=32$ positions (the tests);
+at each position we record the cell counts on $k$ categories. We report three
+categorizations to show the threshold depends on $k$: the full byte
+($k=256$), the high nibble ($k=16$), and the digit root ($k=9$, mapping cell
+0 to the ninth category). The observed counts $\{c^{(j)}\}$ and the assumed
+uniform $q$ are the only inputs to the statistic; the known weak-PRNG origin
+of these keys is not used.
+
+\paragraph{Output and risk flag.} Table~\ref{tab:realdata} reports
+$V_{\mathrm{diag}}$ for three families: the weak-key material (positive
+case), a CSPRNG sample of matched size, and the payload of real on-chain
+addresses (hash160/witness output). The level-$\alpha$ threshold
+($\alpha=0.05$) is computed per $k$ and reported in the same row. For the
+weak keys the diagnostic flags null misspecification under all three
+categorizations ($V_{\mathrm{diag}}=5.92$, $6.10$, $5.74$ against thresholds
+$1.07$, $1.29$, $1.39$); both control families remain unflagged. This is the
+risk marker the analyst obtains \emph{without} knowing the true mechanism:
+the uniform null assumed for the family is unreliable, so FDR claims from
+these data should not be certified until the provenance of that null is
+audited.
+
+\begin{table}[t]
+\centering
+\caption{Real-data end-to-end result. $V_{\mathrm{diag}}$ and the
+level-$\alpha=0.05$ threshold by categorization; ``flag'' means the family
+null is declared misspecified. All sources are public; sizes matched at
+57 samples per family. The weak-key origin is a post-hoc label only.}
+\label{tab:realdata}
+\begin{tabularx}{0.94\textwidth}{l c c c c}
+\toprule
+Categorization & $k$ & Threshold & Weak keys & CSPRNG / hashed addr. \\
+\midrule
+full byte       & 256 & 1.07 & 5.92\ (flag) & 1.00 / 1.03 \\
+high nibble     &  16 & 1.29 & 6.10\ (flag) & 1.18 / 0.92 \\
+digit root      &   9 & 1.39 & 5.74\ (flag) & 1.34 / 0.67 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Localization and stability.} The diagnostic also localizes the
+source. For the weak keys under the full-byte map, the per-position
+$V_{\mathrm{norm}}$ is $5.84,5.84,5.84,5.97,3.89,3.64,1.92,1.16$ at
+positions $0$--$7$ and falls to $0.92$--$1.05$ at positions $8$--$31$: the
+systematic deviation is concentrated in the leading bytes, the signature of
+low-entropy key generation. A split-half check gives
+$V_{\mathrm{diag}}=4.24$ and $4.24$ on two random halves, both flagged, so
+the signal is stable rather than a single-sample artifact.
+Figure~\ref{fig:diagnostic} displays this localization together with the
+corresponding simulation separation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig1_vdiag_diagnostic.pdf}
+\caption{Diagnostic behaviour on real and simulated families.
+(a) Full-byte map ($k=256$, $n=57$, $m=32$): per-position
+$V_{\mathrm{norm}}$ for the weak-key material (solid), the CSPRNG control
+(dashed) and the real hashed-address control (dotted, positions $0$--$19$;
+positions $20$--$31$ are empty in this payload); the horizontal line is the
+level-$\alpha=0.05$ threshold $v_{0.05}=1.0724$. The weak-key deviation is
+concentrated in the leading bytes while both controls stay below the line.
+(b) Feasibility study ($k=16$, $m=30$, $n=1000$, $R=200$): mean
+$V_{\mathrm{diag}}$ with $\pm1$ SD for scenarios S0, S1 (correct null,
+without and with a sparse real signal) and S2, S3 (aligned
+misspecification); the dashed and dotted lines are the analytic threshold
+$v_{0.05}=1.2909$ and the Youden-calibrated threshold
+$V_{\mathrm{diag}}^{*}=1.83$. Both panels are plotted directly from the
+committed result files; no true mechanism enters the statistic.}
+\label{fig:diagnostic}
+\end{figure}
+
+\paragraph{Honest boundary.} The hashed address family is deliberately
+included as a negative control: cryptographic hashing flattens input
+non-uniformity, so its bytes are genuinely uniform and the diagnostic
+correctly does \emph{not} flag it. This distinction --- detection is possible
+in the generation material but not after hashing --- is a property of the
+data, not a failure of the procedure. It also makes explicit why the
+statistic is a warning about the assumed null, not an automated claim about a
+``correct'' model: the attribute that makes the weak-key family unusual is
+established by the disclosure, whereas the diagnostic only reports that the
+assumed uniform null is incompatible with the observed bytes.
+
+\subsection{Simulation design: detection boundary and comparators}
+\label{sec:sim}
+
+The simulation study is designed to quantify the detection boundary of the
+diagnostic under controlled false positives, rather than to demonstrate that
+a deliberately misspecified null fails --- the latter is tautological. The
+evaluation fixes a common operating point: for each method its threshold is
+calibrated on the negative class (correctly specified null, possibly with a
+sparse real signal) so that the false-positive rate is approximately
+$\alpha=0.05$; the true-positive rate is then compared on the positive class
+(misspecified null). Comparing at a matched FPR makes the methods
+comparable and directly answers whether a risk can be detected \emph{without}
+paying extra false alarms.
+
+Four comparators are included alongside the pooled diagnostic. (i) A residual
+check that alarms when any single test has $V_{\mathrm{norm}}$ above its
+level-$\alpha$ cutoff (max-$V$). (ii) The fraction of tests with an uncorrected
+$p<0.05$. (iii) A stability screen that counts tests whose residual vector is
+significant and directionally consistent across two halves (a split-half
+stability gate). (iv) The BH-FDR practice layer: whether any
+test survives multiplicity correction. The first three return continuous
+scores and admit empirical FPR calibration; the fourth is binary and is compared
+by AUC only.
+
+Two noise dimensions are crossed. Sampling noise is varied through the
+per-test sample size $n\in\{200,600,1200\}$; a sparse real signal of strength
+$\theta_s=0.15$ is planted in a fraction $\eta\in\{0,0.15,0.30\}$ of tests
+with directions balanced across the family. This second dimension is the
+stressor: a genuine sparse signal should not be mistaken for a misspecified
+null. The pooled diagnostic maintained $\mathrm{TPR}=1.00$ and
+$\mathrm{AUC}=1.00$ in every noise cell. The comparators degraded as the
+interfering signal grew: at $n=200,\eta=0.30$ the max-$V$ rule reached
+$\mathrm{TPR}=0.08$, the significant fraction $0.26$, the stability screen
+$0.27$, and BH-FDR $\mathrm{AUC}=0.55$, whereas the pooled diagnostic stayed
+at $1.00$. The gain is exactly the denoising step: direction-balanced sparse
+effects cancel on pooling, while the common-mode component of a misspecified
+null accumulates.
+
+A strength sweep confirms where pooling matters most. At the weakest planted
+misspecification $\theta=0.02$ (with $\eta=0.10$) the pooled diagnostic
+detected $50.7\%$ of misspecified families, against $0.7\%$ for the
+significant-fraction rule and $0\%$ for max-$V$; by $\theta=0.05$ pooling
+reached $100\%$ in this matched-FPR sweep. Across misspecification types in
+the same study, aligned and partial misspecification were detected at $100\%$,
+while direction-random (heterogeneous) misspecification was detected at
+$1.3\%$ --- consistent with
+the stated scope that only systematic, aligned deviations threaten the
+family-level FDR.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Classical checks, including independent replication, cannot flag a null that is
+misspecified in a way they were not designed to detect; a pooled, oracle-free
+diagnostic can, with asymptotic false-alarm control under the stated
+assumptions. This is the answer to the question posed at the outset. A result
+can clear significance, stability, magnitude and even replication and still be
+an artefact of a wrongly assumed benchmark, because each of those checks
+measures agreement with the benchmark rather than its provenance.
+
+The contribution is a general procedure rather than a collection of
+observations. Its only inputs are the observed cell counts and the null
+distribution the investigator actually assumed; no knowledge of the true
+generating mechanism enters the statistic, and the mechanism is used only as a
+label when validating the procedure. We prove that the pooled statistic has a
+known reference distribution under the global null, giving an analytic
+level-$\alpha$ threshold that requires no simulation; that under a common
+alternative it has a noncentral distribution whose noncentrality is an explicit
+function of the scale-free divergence $\Delta$ between the assumed and the true
+null, giving a detection boundary that can be evaluated without simulation;
+and that under equicorrelated dependence an estimable design-effect correction
+restores level-$\alpha$ control. The simulations are consistent with these
+predictions and
+show that the diagnostic retains its operating point where four natural
+alternatives degrade, while a public weak-key data set illustrates the
+end-to-end use of the rule.
+
+The limits are part of the result, not qualifications appended to it. The
+statistic is a warning, not a repair: a flag prompts an audit of where the
+assumed null came from and does not return a corrected null. A genuine effect
+shared by the entire family and aligned in one direction is observationally
+indistinguishable from a misspecified null, an information limit that no
+procedure working only from counts and an assumed null can remove. The
+diagnostic targets systematic, aligned misspecification; direction-random
+deviations cancel on pooling and fall outside its scope. Dependence is handled
+by the design-effect correction of Corollary~\ref{cor:dependence} for
+equicorrelated tests; arbitrary dependence is not covered, and the logarithmic
+inflation factor used in sequential multiple testing is insufficient for the
+common-mode dependence studied here.
+
+Two extensions are worth pursuing. The first is a dependence correction for
+non-equicorrelated structures, estimated from the data without introducing an
+oracle input --- the present correction is a first step, not a general
+solution. The second is the converse problem: once a flag is raised, how to
+locate and revise the failed null without using the estimated $\pi_0$ that is
+unreliable under strong dependence \citep{ref9}. We are not aware of an existing
+oracle-free method tailored to this family-level diagnostic task, which is why
+the validation is framed as a check of the analytic predictions rather than
+a horse race. For practitioners the implication is narrow but actionable:
+before certifying FDR-based findings from a family of tests, compute the pooled
+diagnostic with the analytic level-$\alpha$ threshold, and treat a flag as a
+prompt to audit the assumed null rather than as a licence to replace it with a
+data-derived one.
+
+\section{Data and code availability}
+\label{sec:availability}
+
+All data and code needed to reproduce the numerical results of this paper are
+available to the editors and referees in an anonymized supplementary
+repository, and will be released publicly under the MIT license upon
+acceptance.
+
+\paragraph{Data.} The real-data application of Section~\ref{sec:realdata}
+uses two public files bundled in the repository under
+\texttt{data/milksad\_data\_official/}: (i)
+\path{brainwallet_victim_keys_brainwallet_other_raw_secp256k1_hex_sorted.txt},
+containing the 57 raw secp256k1 private keys from the Milk Sad disclosure
+(CVE-2023-39910) that form the positive family, and (ii)
+\path{victim_addresses_bitcoin_256bit_key_bloom2025_11_19__mt_bx_bip39_no_prng_offsets_sorted_collection.txt},
+containing the payload of real on-chain addresses used as the hashed negative
+control. The CSPRNG control is generated in memory with a fixed seed and
+requires no external data file. No private or restricted data are used.
+
+\paragraph{Code.} The repository contains the four analysis scripts
+\path{src/vn_feasibility.py}, \path{src/simulation_revised.py},
+\path{src/dependence_correction.py} and
+\path{src/realdata_vdiag_case.py}, together with the two helper modules
+they import (\path{src/audit_framework.py} and
+\path{src/prng_fourgate_real.py}), the figure-drawing script
+\path{src/make_diagnostic_figure.py} and the four committed result files in
+\path{results/}. All scripts require only Python 3.8+ and the standard
+library, and fix the random seed at \texttt{20261205}. From the repository
+root the complete numerical analysis and Figure~\ref{fig:diagnostic} are
+regenerated by
+\begin{verbatim}
+python src/vn_feasibility.py
+python src/simulation_revised.py
+python src/dependence_correction.py
+python src/realdata_vdiag_case.py
+python src/make_diagnostic_figure.py
+\end{verbatim}
+Each analysis script writes its result to the corresponding JSON file in
+\path{results/}, and the last command reads two of those JSON files to draw
+\path{manuscript/fig1_vdiag_diagnostic.pdf} (vector PDF and SVG; an
+optional raster preview uses Pillow). Because \path{src/realdata_vdiag_case.py} resolves the
+two input files relative to the parent of the repository root, the bundled
+copies must be placed in the corresponding
+\path{<parent>/data/milksad_data_official/data/} layout before running the
+last command; the exact paths are listed in the repository README. Under the
+fixed seed, re-running the four scripts in the verification environment
+reproduced the committed JSON results byte for byte; the verification record
+is included as \path{manuscript/reproduction_report.html}.
+
+\section*{Disclosure statement}
+The author declares no competing interests. This research received no external
+funding.
+
+\section*{Statement on AI use}
+Large language models were used as assistive tools during the research and
+preparation of this manuscript. The tool used was WorkBuddy (Tencent), a
+generative-AI assistant built on the Hunyuan Hy large language model; the
+platform does not publish a version number, so the access period,
+November--December 2026, is given instead. It was used to (i) assist with
+LaTeX typesetting and the formatting of tables and references, (ii) write and
+debug the simulation and figure-drawing scripts, and (iii) improve the clarity and grammar of
+individual English sentences. The research question, the theoretical claims
+and proofs, the experimental designs and all numerical results were developed
+and verified by the author without AI. No AI tool was used to write the paper
+or entire sections of it, and no research results or figures were generated or
+manipulated by AI. All AI-assisted output was examined, corrected and approved
+by the author, who takes full responsibility for every aspect of this
+submission.
+
+\begin{thebibliography}{13}
+
+\bibitem[Benjamini and Hochberg(1995)]{ref7}
+\textsc{Benjamini, Y.} and \textsc{Hochberg, Y.} (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. \textit{J. R. Stat. Soc. Ser. B} \textbf{57} 289--300.
+
+\bibitem[Benjamini and Yekutieli(2001)]{ref8}
+\textsc{Benjamini, Y.} and \textsc{Yekutieli, D.} (2001). The control of the false discovery rate in multiple testing under dependency. \textit{Ann. Statist.} \textbf{29} 1165--1188.
+
+\bibitem[Cram\'er(1946)]{ref12}
+\textsc{Cram\'er, H.} (1946). \textit{Mathematical Methods of Statistics}. Princeton University Press, Princeton, NJ.
+
+\bibitem[Donoho and Jin(2004)]{ref13}
+\textsc{Donoho, D. L.} and \textsc{Jin, J.} (2004). Higher criticism for detecting sparse heterogeneous mixtures. \textit{Ann. Statist.} \textbf{32} 962--994.
+
+\bibitem[Efron(2004)]{ref10}
+\textsc{Efron, B.} (2004). Large-scale simultaneous hypothesis testing: the choice of a null hypothesis. \textit{J. Amer. Statist. Assoc.} \textbf{99} 96--104.
+
+\bibitem[Efron(2010)]{ref14}
+\textsc{Efron, B.} (2010). \textit{Large-Scale Inference: Empirical Bayes Methods for Estimation, Testing, and Prediction}. Cambridge University Press, Cambridge.
+
+\bibitem[Genovese and Wasserman(2002)]{ref15}
+\textsc{Genovese, C.} and \textsc{Wasserman, L.} (2002). Operating characteristics and extensions of the false discovery rate procedure. \textit{J. R. Stat. Soc. Ser. B} \textbf{64} 499--517.
+
+\bibitem[Goeman and Solari(2011)]{ref2}
+\textsc{Goeman, J. J.} and \textsc{Solari, A.} (2011). Multiple testing for exploratory research. \textit{Statist. Sci.} \textbf{26} 584--597.
+
+\bibitem[Kish(1965)]{ref16}
+\textsc{Kish, L.} (1965). \textit{Survey Sampling}. John Wiley \& Sons, New York.
+
+\bibitem[Nosek and Errington(2020)]{ref5}
+\textsc{Nosek, B. A.} and \textsc{Errington, T. M.} (2020). What is replication? \textit{PLoS Biol.} \textbf{18} e3000691.
+
+\bibitem[Pearson(1900)]{ref17}
+\textsc{Pearson, K.} (1900). On the criterion that a given system of deviations from the probable in the case of a correlated system of variables is such that it can be reasonably supposed to have arisen from random sampling. \textit{Philos. Mag. Ser. 5} \textbf{50} 157--175.
+
+\bibitem[Storey(2002)]{ref9}
+\textsc{Storey, J. D.} (2002). A direct approach to false discovery rates. \textit{J. R. Stat. Soc. Ser. B} \textbf{64} 479--498.
+
+\bibitem[Storey, Taylor and Siegmund(2004)]{ref18}
+\textsc{Storey, J. D.}, \textsc{Taylor, J. E.} and \textsc{Siegmund, D.} (2004). Strong control, conservative point estimation and simultaneous conservative consistency of false discovery rates: a unified approach. \textit{J. R. Stat. Soc. Ser. B} \textbf{66} 187--205.
+
+\end{thebibliography}
+
+\end{document}
