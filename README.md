@@ -5,8 +5,9 @@ Reproduction package for two related manuscripts:
 1. **Reformulated method paper** (current): *An oracle-free diagnostic for
    null-distribution misspecification in high-dimensional screening*. Files:
    `manuscript/oracle_free_diagnostic.tex` / `.pdf`, compiled with `article`
-   (tectonic suffices). This paper reframes the earlier audit as a general,
-   provable diagnostic, `V_diag`.
+   (tectonic suffices), plus a double-blind version
+   `manuscript/oracle_free_diagnostic_anonymous.tex` / `.pdf`. This paper
+   reframes the earlier audit as a general, provable diagnostic, `V_diag`.
 2. **Earlier audit paper** (background): *Where do false signals die? A
    four-gate audit of null-distribution misspecification in high-dimensional
    screening*. Files: `manuscript/manuscript.tex` / `.pdf`. The four-gate
@@ -46,10 +47,15 @@ python src/vn_feasibility.py           # V_diag feasibility: AUC, power, stress 
 python src/simulation_revised.py       # detection boundary vs four comparators
 python src/dependence_correction.py    # design-effect correction, rho estimation
 python src/realdata_vdiag_case.py      # end-to-end real-data case (Milk Sad keys)
+python src/make_diagnostic_figure.py   # Figure 1 (vector PDF + SVG) from results JSON
 ```
 
-Each script writes its result JSON to `results/`. On a fixed seed the
-re-running output is byte-for-byte identical to the committed result; see
+Each analysis script writes its result JSON to `results/`. The last command
+reads `results/realdata_vdiag_case_results.json` and
+`results/vn_feasibility_results.json` and writes
+`manuscript/fig1_vdiag_diagnostic.pdf` and `.svg` (optional `--png` preview
+requires Pillow). On a fixed seed the re-running output is byte-for-byte
+identical to the committed result; see
 `manuscript/reproduction_report.html` for the verification record.
 
 ### Real-data case data layout
