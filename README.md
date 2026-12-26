@@ -89,7 +89,9 @@ them under `manual_knobs` for auditability; `--show-g4` adds the verdict only;
 Public engineering and service notes: [`docs/ROLLOUT_PLAN.md`](docs/ROLLOUT_PLAN.md)
 (rollout plan and acceptance criteria) and
 [`docs/G4_CALIBRATION_SERVICE.md`](docs/G4_CALIBRATION_SERVICE.md) (optional external
-mechanism-calibration service; public CLI stays free and reproducible).
+mechanism-calibration service, fees and payment rails; public CLI stays free and reproducible)
+and [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) (bilingual EN/ZH quote and scope-confirmation
+template).
 
 For the full paper reproduction: Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
 From the repository root:
