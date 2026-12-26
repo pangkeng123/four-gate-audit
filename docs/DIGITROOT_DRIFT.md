@@ -1,65 +1,54 @@
-# Digit-root baseline drift example
+# Digit-root baseline drift (real odds-root bins)
 
-This example tests whether an assumed **historical digit-root baseline `q`** has been broken
-by a change in regime across later periods. It is the third cross-domain case alongside
-`examples/milksad_min.json` (weak-key byte bins) and
-`examples/medical_numeric_binning.json` (synthetic instrument-resolution bins).
+This is the third cross-domain case alongside `examples/milksad_min.json` (weak-key byte bins)
+and `examples/medical_numeric_binning.json` (labelled synthetic instrument-resolution bins).
+Unlike the medical example, **all counts here are real**: 309 football match results with
+settled score and total-goals odds, spanning 24 draw dates (2026-11-20 to 2026-12-13).
 
-The file `examples/digitroot_drift.json` is generated from the user's binned history by
-`tools/make_digitroot_example.py`; it is **not committed with invented counts**. Until real
-binned input is supplied, the tool and this format specification are the deliverable.
+## Convention and provenance
 
-## Input format
-
-CSV — one period per row, first column is the period label, remaining columns are counts for
-the `k` bins in fixed order:
-
-```csv
-period,1,2,3,4,5,6,7,8,9
-2026-11-20,0,1,0,0,1,0,0,3,2
-2026-11-21,0,0,5,4,0,0,0,0,0
-```
-
-Or JSON:
-
-```json
-{"periods": [{"label": "2026-11-20", "counts": [0,1,0,0,1,0,0,3,2]}],
- "baseline": [optional k counts or probabilities]}
-```
-
-## Generate and run
+- Digital root is taken **on the odds** (`dr(odds)`): remove the decimal point, sum digits to a
+  single digit, bins 1..9. This is the unified odds-root convention, not the older score-digit
+  convention.
+- Each batch is one draw date; `k = 9`, `alpha = 0.05`, analytic threshold
+  `v_alpha = 1.3923`.
+- Baseline `q` is estimated **only from the earlier 18 dates (231 matches)**; the last 6 dates
+  (78 matches) are held out for testing, so the tested periods do not contribute to `q`.
+- Source data: `data/all_results_1120_1213.json` in the author's results archive. The binned
+  counts are embedded in `examples/digitroot_drift.json`, so the CLI results are reproducible
+  from this repository alone.
 
 ```bash
-# Recommended: estimate baseline from earlier periods, test the last 20 as holdout
-python tools/make_digitroot_example.py --input my_100_periods.csv --holdout 20
 python -m vdiag examples/digitroot_drift.json --human
-
-# Or supply an external baseline (e.g. a fixed 100-period reference table)
-python tools/make_digitroot_example.py --input my_100_periods.csv --baseline baseline.json
+# Regenerate from the per-match results JSON (when available locally):
+python tools/make_digitroot_example.py --from-results <results.json> --holdout-days 6
 ```
 
-`--holdout N` is preferred over the default in-sample baseline: when the tested periods also
-contribute to `q`, the baseline partly contains the deviation being measured. The tool prints
-which baseline derivation was used and records it in the output JSON.
+## Verified results
 
-## Reading the output
+| Case | Baseline q | Tested counts | `V_diag` vs `1.3923` | Status |
+|---|---|---|---|---|
+| `score_odds_root_holdout6` | 18 earlier dates, score odds | last 6 dates, 78 matches | **0.5625** | `COMPATIBLE_WITH_Q` |
+| `goal_odds_root_holdout6` | 18 earlier dates, goals odds | last 6 dates, 78 matches | **0.8995** | `COMPATIBLE_WITH_Q` |
+| `single_day_shift_score_2026-12-04` | same score baseline | 2026-12-04, 10 matches | **1.6148** | `NULL_MIS_SPECIFIED` |
+| `single_day_shift_goal_2026-11-23` | same goal baseline | 2026-11-23, 6 matches | **1.4268** | `NULL_MIS_SPECIFIED` |
+
+The result is the point of the example: **the six-day aggregate is compatible with the
+historical baseline, while individual days can break it**. Daily root-heat drift is real, but
+it is not predictable in advance from the baseline — consistent with the author's finding that
+digit roots are useful as a filter rather than as a forward predictor.
+
+## Reading the output and scope
 
 - `status: NULL_MIS_SPECIFIED` means the assumed baseline `q` is unreliable for the tested
-  periods, i.e. `V_diag > v_alpha` (for `k = 9`, `alpha = 0.05`, `v_alpha = 1.3923`).
-- `top_contributing_bins` localises which root bins contribute most to `chi2_pool`; it is an
-  observation-only hint, not a prediction of the next period.
-- `split_halves` splits the test batches **by period order**, never by bin position; G2 checks
-  whether the deviation direction is stable across independent period halves.
+  period(s), not that a root will appear in the next period.
+- `top_contributing_bins` localises which root bins contribute most to `chi2_pool`;
+  it is an observation-only hint.
+- With one batch (single-day cases), G2 split-half is `NOT_APPLICABLE` because there are no
+  independent sample halves to compare; G1/G3 remain valid under the assumed `q`.
 - Supply `rho` only when independently estimated; never guess it.
-
-## Scope and non-claims
-
-- Fix the binning definition **before** running: one root convention (e.g. 1–9), one target
-  (score root or goal root), consistent period length. Do not switch conventions after seeing
-  an alarm.
-- `V_diag` is a pre-flight check on `q`, not a forecasting model. It does not predict the next
-  period's root and is not betting advice.
+- Fix the binning definition before running: one root convention (`dr(odds)`), one target
+  (score odds or goals odds), consistent date grouping. Do not switch conventions after
+  seeing an alarm.
 - An alarm does not identify the generating mechanism; that requires the external M1–M4
   record in [`G4_CHECKLIST.md`](G4_CHECKLIST.md).
-- Consistency with prior empirical findings is expected: single-period root heat drifts, so
-  the baseline is useful as a filter, not as a forward predictor.
