@@ -46,7 +46,7 @@ Three upstream domains share this single layer without changing the method:
 |---|---|---|
 | W0 | Searchable, readable metadata and top-of-README summary; cross-links | Done |
 | W1 | One-line CLI + real-data examples + `llms.txt` / `SKILL.md` / `CITATION.cff` + blank G4 checklist + private G4 profile support | Done |
-| W2 | Three cross-domain minimal examples, numeric-column binning adaptation, integration note | In progress — 2 of 3 examples done, plus the digit-root generator and spec; `examples/digitroot_drift.json` awaits the user's binned 100-period input |
+| W2 | Three cross-domain minimal examples, numeric-column binning adaptation, integration note | Done — 3 of 3 examples (2 real-data + 1 labelled synthetic), numeric adaptation and NoFake interface note |
 | W3 | Seven-day launch of self-contained units | Not started |
 | W4 | Review forks, citations, substantive discussion, integrator replies | Not started |
 
@@ -76,13 +76,16 @@ Delivered:
   rules for raw numeric columns.
 - `docs/NOFAKE_INTERFACE.md` — optional family-level sentinel and G4 record attachment
   points, with explicit non-claims.
-- `tools/make_digitroot_example.py` + `docs/DIGITROOT_DRIFT.md` — CSV/JSON to `vdiag` input
-  converter with `--holdout N` baseline separation, end-to-end tested; the output file
-  `examples/digitroot_drift.json` is generated once real binned input is supplied.
+- `examples/digitroot_drift.json` + `tools/make_digitroot_example.py` +
+  `docs/DIGITROOT_DRIFT.md` — **real** odds-root bins from 309 settled match results across
+  24 dates (2026-11-20 to 2026-12-13), `dr(odds)` convention, `k = 9`, `v_alpha = 1.3923`,
+  baseline from the first 18 dates (231 matches), holdout on the last 6 (78 matches).
+  Both holdout aggregates stay compatible (`V_diag = 0.5625` score / `0.8995` goals)
+  while single-day cases alarm (`1.6148` on 2026-12-04 score / `1.4268` on 2026-11-23
+  goals): daily regime shifts break `q` even when multi-day aggregates do not.
+  The tool supports both `--from-results` (per-match odds) and `--input` (pre-binned CSV/JSON).
 
-Remaining for W2: the user's 100-period digit-root bins → generate
-`examples/digitroot_drift.json` and verify all three cases. W3 (seven-day launch) starts
-only after that.
+W2 is complete. W3 (seven-day launch) is deferred at the author's request.
 
 ### G2 split-half rule
 
