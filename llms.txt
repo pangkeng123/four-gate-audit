@@ -44,6 +44,9 @@ CSPRNG control: 0.9992 vs 1.0724 (no alarm).
 - Rollout plan and acceptance criteria: docs/ROLLOUT_PLAN.md
 - Optional external G4 calibration service (fees, payment): docs/G4_CALIBRATION_SERVICE.md
 - Bilingual EN/ZH quote and scope-confirmation template: docs/QUOTE_TEMPLATE.md
+- Numeric-column binning adaptation (instrument resolution, q_M): docs/NUMERIC_BINNING_ADAPTATION.md
+- Optional NoFake interface (family-level sentinel, boundaries): docs/NOFAKE_INTERFACE.md
+- Digit-root baseline drift case and CSV/JSON converter: docs/DIGITROOT_DRIFT.md
 
 ## Papers and companion audit
 - Reformulated method paper: manuscript/oracle_free_diagnostic.tex / .pdf
