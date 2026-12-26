@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or method, please cite it as below."
+title: "An oracle-free diagnostic for null-distribution misspecification in high-dimensional screening"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Afa
+    alias: pangkeng123
+repository-code: "https://github.com/pangkeng123/four-gate-audit"
+url: "https://github.com/pangkeng123/four-gate-audit"
+license: MIT
+keywords:
+  - null-distribution misspecification
+  - multiple testing
+  - false discovery rate
+  - chi-square
+  - PRNG audit
