@@ -25,6 +25,14 @@ private local G4 profile (`python -m vdiag --init-profile`, template in
 [pangkeng123/crypto-notes-four-gate-audit](https://github.com/pangkeng123/crypto-notes-four-gate-audit)
 — applying the four gates to 22 shortlisted external notes (3 clear all four gates; 19 out of scope).
 
+**Self-audit: earlier matches retracted.** Before this interface existed, an initial relevance
+scan reported 19 of those 22 notes as "matching" the four-gate framework. Re-running the full
+audit retracted that claim: **only 3 clear all four gates; the other 19 are out of scope** for
+`V_diag` integration (mechanism not isomorphic, or no external M1 available). An earlier
+three-track roadmap (A/B/C) was withdrawn at the same time. The retracted matches and the G4
+addendum are kept visible in the companion evidence pack rather than quietly deleted — the
+diagnostic is meant to falsify its own hits before claiming a hit on anyone else.
+
 ---
 
 Reproduction package for two related manuscripts:
@@ -68,7 +76,8 @@ The level-alpha threshold depends only on `(k, alpha)`: at alpha 0.05 it is
 
 For the **minimal one-line CLI** on pre-binned counts + assumed `q`, see the 30-second run at the
 top (`python -m vdiag <input.json> --human`), input/output contract in [`llms.txt`](llms.txt),
-and three-case real-data examples in `examples/`.
+and worked examples in `examples/` (two real-data cases plus a labelled synthetic
+numeric-column case).
 
 ### Private G4 calibration (optional, outside the repository)
 
@@ -91,7 +100,11 @@ Public engineering and service notes: [`docs/ROLLOUT_PLAN.md`](docs/ROLLOUT_PLAN
 [`docs/G4_CALIBRATION_SERVICE.md`](docs/G4_CALIBRATION_SERVICE.md) (optional external
 mechanism-calibration service, fees and payment rails; public CLI stays free and reproducible)
 and [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) (bilingual EN/ZH quote and scope-confirmation
-template).
+template). Domain adaptation and integration notes:
+[`docs/NUMERIC_BINNING_ADAPTATION.md`](docs/NUMERIC_BINNING_ADAPTATION.md) (instrument-resolution
+binning for numeric columns), [`docs/NOFAKE_INTERFACE.md`](docs/NOFAKE_INTERFACE.md) (optional
+family-level sentinel alongside NoFake's RNG ranking score), and
+[`docs/DIGITROOT_DRIFT.md`](docs/DIGITROOT_DRIFT.md) (baseline-drift case and CSV/JSON converter).
 
 ### How to fill in the quote template
 
