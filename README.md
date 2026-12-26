@@ -86,6 +86,11 @@ them under `manual_knobs` for auditability; `--show-g4` adds the verdict only;
 `--include-private` adds M1–M4 text. No profile, no G4 output. See
 [`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md).
 
+Public engineering and service notes: [`docs/ROLLOUT_PLAN.md`](docs/ROLLOUT_PLAN.md)
+(rollout plan and acceptance criteria) and
+[`docs/G4_CALIBRATION_SERVICE.md`](docs/G4_CALIBRATION_SERVICE.md) (optional external
+mechanism-calibration service; public CLI stays free and reproducible).
+
 For the full paper reproduction: Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
 From the repository root:
 
