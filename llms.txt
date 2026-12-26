@@ -27,8 +27,12 @@ python -m vdiag <your_counts_and_q.json> --human --out result.json
 ## Input contract
 JSON with k, alpha (default 0.05), q (default uniform 1/k), batches [{label, counts:[k]}]; optional split_halves {A:[batches], B:[batches]} for G2 split-half r, rho for design-effect correction, q_prime for offline power lambda, and cases[...] for multiple maps/datasets.
 
-## Output contract
-status (NULL_MIS_SPECIFIED | COMPATIBLE_WITH_Q), V_diag, v_alpha, DE, v_alpha_corrected, chi2_pool, lambda, top_contributing_bins, and gates G1..G4. G4 is always REQUIRES_EXTERNAL_M -> docs/G4_CHECKLIST.md.
+## Output contract (public mode)
+status (NULL_MIS_SPECIFIED | COMPATIBLE_WITH_Q), V_diag, v_alpha, DE, v_alpha_corrected, chi2_pool, lambda, top_contributing_bins, and gates G1..G3 only. No G4 field is emitted in public mode.
+
+## Private G4 calibration (optional, local only)
+python -m vdiag --init-profile creates ~/.vdiag/g4_profile.json (gitignored).
+python -m vdiag <input.json> --profile ~/.vdiag/g4_profile.json applies manual knobs (alpha, g2_r_min, rho, v_alpha_multiplier) and echoes them under manual_knobs. --show-g4 adds the verdict; --include-private adds M1-M4 text. Blank template: docs/G4_CHECKLIST.md.
 
 ## Reference results (Milk Sad, 57 weak secp256k1 keys, alpha 0.05)
 byte256: V_diag 5.9244 vs 1.0724 (split r 0.9529);
