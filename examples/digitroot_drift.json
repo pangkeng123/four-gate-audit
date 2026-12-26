@@ -1,0 +1,460 @@
+{
+  "title": "Digit-root baseline drift (real odds-root bins)",
+  "description": "Real binned counts from per-match odds; digital root is taken on odds (dr(odds)), bins 1..9, batches by date. Baseline q is estimated from earlier dates only (holdout). V_diag flags whether the assumed historical baseline q is reliable; it does not predict future dates.",
+  "source": "per-match settled-odds archive (local file: all_results_1120_1213.json)",
+  "baseline_derivation": "empirical odds-root distribution from first 18 dates; holdout=6 dates",
+  "cases": [
+    {
+      "name": "score_odds_root_holdout6",
+      "k": 9,
+      "alpha": 0.05,
+      "q": [
+        0.12121212,
+        0.0995671,
+        0.12554113,
+        0.11255411,
+        0.11688312,
+        0.14718615,
+        0.09090909,
+        0.11255411,
+        0.07359307
+      ],
+      "batches": [
+        {
+          "label": "2026-12-08",
+          "counts": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "label": "2026-12-09",
+          "counts": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "2026-12-10",
+          "counts": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "2026-12-11",
+          "counts": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            2,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "2026-12-12",
+          "counts": [
+            2,
+            2,
+            2,
+            2,
+            0,
+            3,
+            5,
+            0,
+            4
+          ]
+        },
+        {
+          "label": "2026-12-13",
+          "counts": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            1,
+            1,
+            4,
+            2
+          ]
+        }
+      ],
+      "split_halves": {
+        "A": [
+          {
+            "label": "2026-12-08",
+            "counts": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              2,
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "label": "2026-12-09",
+            "counts": [
+              0,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "label": "2026-12-10",
+            "counts": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              0,
+              0,
+              2,
+              0
+            ]
+          }
+        ],
+        "B": [
+          {
+            "label": "2026-12-11",
+            "counts": [
+              0,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "label": "2026-12-12",
+            "counts": [
+              2,
+              2,
+              2,
+              2,
+              0,
+              3,
+              5,
+              0,
+              4
+            ]
+          },
+          {
+            "label": "2026-12-13",
+            "counts": [
+              2,
+              2,
+              2,
+              3,
+              3,
+              1,
+              1,
+              4,
+              2
+            ]
+          }
+        ]
+      },
+      "notes": "Baseline q from 18 earlier dates (231 matches); tested on last 6 dates (78 matches). Bins are odds digital roots 1..9 (dr(odds)); batches are dates."
+    },
+    {
+      "name": "single_day_shift_score_2026-12-04",
+      "k": 9,
+      "alpha": 0.05,
+      "q": [
+        0.12121212,
+        0.0995671,
+        0.12554113,
+        0.11255411,
+        0.11688312,
+        0.14718615,
+        0.09090909,
+        0.11255411,
+        0.07359307
+      ],
+      "batches": [
+        {
+          "label": "2026-12-04",
+          "counts": [
+            0,
+            0,
+            1,
+            0,
+            5,
+            1,
+            0,
+            3,
+            0
+          ]
+        }
+      ],
+      "notes": "Single date 2026-12-04 with the largest pooled deviation against the same historical baseline q; v_alpha = 1.3923 for k=9, alpha=0.05. Illustrates a one-day regime shift, not a forward prediction."
+    },
+    {
+      "name": "goal_odds_root_holdout6",
+      "k": 9,
+      "alpha": 0.05,
+      "q": [
+        0.13419913,
+        0.14285714,
+        0.07792208,
+        0.11255411,
+        0.12554113,
+        0.0952381,
+        0.14285714,
+        0.08658009,
+        0.08225108
+      ],
+      "batches": [
+        {
+          "label": "2026-12-08",
+          "counts": [
+            2,
+            0,
+            0,
+            1,
+            1,
+            2,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "label": "2026-12-09",
+          "counts": [
+            0,
+            3,
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "label": "2026-12-10",
+          "counts": [
+            0,
+            1,
+            0,
+            4,
+            2,
+            1,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "2026-12-11",
+          "counts": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "2026-12-12",
+          "counts": [
+            2,
+            0,
+            1,
+            3,
+            4,
+            4,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "label": "2026-12-13",
+          "counts": [
+            2,
+            3,
+            4,
+            3,
+            3,
+            2,
+            2,
+            0,
+            1
+          ]
+        }
+      ],
+      "split_halves": {
+        "A": [
+          {
+            "label": "2026-12-08",
+            "counts": [
+              2,
+              0,
+              0,
+              1,
+              1,
+              2,
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "label": "2026-12-09",
+            "counts": [
+              0,
+              3,
+              1,
+              1,
+              1,
+              0,
+              0,
+              2,
+              2
+            ]
+          },
+          {
+            "label": "2026-12-10",
+            "counts": [
+              0,
+              1,
+              0,
+              4,
+              2,
+              1,
+              2,
+              0,
+              0
+            ]
+          }
+        ],
+        "B": [
+          {
+            "label": "2026-12-11",
+            "counts": [
+              0,
+              1,
+              2,
+              0,
+              1,
+              0,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "label": "2026-12-12",
+            "counts": [
+              2,
+              0,
+              1,
+              3,
+              4,
+              4,
+              2,
+              3,
+              1
+            ]
+          },
+          {
+            "label": "2026-12-13",
+            "counts": [
+              2,
+              3,
+              4,
+              3,
+              3,
+              2,
+              2,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "notes": "Baseline q from 18 earlier dates (231 matches); tested on last 6 dates (78 matches). Bins are odds digital roots 1..9 (dr(odds)); batches are dates."
+    },
+    {
+      "name": "single_day_shift_goal_2026-11-23",
+      "k": 9,
+      "alpha": 0.05,
+      "q": [
+        0.13419913,
+        0.14285714,
+        0.07792208,
+        0.11255411,
+        0.12554113,
+        0.0952381,
+        0.14285714,
+        0.08658009,
+        0.08225108
+      ],
+      "batches": [
+        {
+          "label": "2026-11-23",
+          "counts": [
+            0,
+            4,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "Single date 2026-11-23 with the largest pooled deviation against the same historical baseline q; v_alpha = 1.3923 for k=9, alpha=0.05. Illustrates a one-day regime shift, not a forward prediction."
+    }
+  ]
+}
