@@ -93,6 +93,32 @@ mechanism-calibration service, fees and payment rails; public CLI stays free and
 and [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) (bilingual EN/ZH quote and scope-confirmation
 template).
 
+### How to fill in the quote template
+
+1. Copy [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) into a new file so the original stays
+   untouched. The English and Chinese halves have the same six sections; keep both or keep only
+   the language you will correspond in.
+2. Replace every `[ ]` field. The four that determine scope and price are: **dataset & domain**,
+   **assumed null `q` and binning scheme**, **mechanism evidence available (M1)**, and
+   **independent controls available (M3)**. If M1 or M3 is missing, say so — the engagement stops
+   at a warning rather than inventing a finding.
+3. Pick a tier: **L1** (US$450, you already have M1 and M3 and need the record written down),
+   **L2** (from US$2,500, mechanism derivation, control design and binning adaptation from scratch),
+   **L3** (US$600–1,000/month, multi-batch tracking and drift alerts). Add rush (+30%) or extra
+   datasets / mechanism hypotheses (+US$200–300 each) only if needed; see
+   [`docs/G4_CALIBRATION_SERVICE.md`](docs/G4_CALIBRATION_SERVICE.md) for full terms.
+4. Fill in **Billing terms** and **Chosen rail** for the selected tier. USD can be settled by
+   international wire to an overseas USD account or a mutually agreed USD rail; CNY by Alipay,
+   WeChat Pay or domestic bank transfer at the spot rate on the invoice date. Exchange account
+   details privately after scope is confirmed — **never put real account numbers, private
+   profiles, or M1–M4 calibration values into a copy committed to GitHub.**
+   GitHub Sponsors is not a payment channel for this service.
+5. Section 6 has a ready-to-copy scoping note. You can also paste it into a
+   [new issue](../../issues/new) in this repository to start the conversation before invoicing.
+6. Both sides confirm scope, fee and turnaround in §5 before work starts. One revision round is
+   included; fees are independent of the outcome and G4 is a falsification gate, not a guarantee
+   of a passing verdict.
+
 For the full paper reproduction: Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
 From the repository root:
 
