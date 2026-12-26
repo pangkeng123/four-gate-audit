@@ -24,8 +24,8 @@ layer": the old words suggest another heuristic rule of thumb, while the new wor
 to an upstream gap every screening study has — *is the null `q` I assumed reliable?*
 
 Three upstream domains share this single layer without changing the method:
-1. **PRNG / weak-key audits**: Milk Sad's 57 raw secp256k1 private keys (first 4 bytes
-   zero-filled in 77.2% / 77.2% / 77.2% / 78.9% of cases vs 0.39% under uniform).
+1. **PRNG / weak-key audits**: Milk Sad's 57 raw secp256k1 private keys, a documented
+   weak-PRNG / low-entropy case (mechanism details kept in a private G4 profile).
 2. **Numerical forensics in published research**: an optional family-level calibration
    layer alongside existing RNG ranking scores, which are not calibrated to a paper-level
    false-positive probability.
