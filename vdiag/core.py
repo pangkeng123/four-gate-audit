@@ -62,10 +62,18 @@ def _pearson(a, b):
     return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb)
 
 
-def diagnose(case, alpha=None, rho=None):
-    """Run V_diag on one case dict: {name, k, alpha?, q?, batches?, q_prime?, rho?}."""
+def diagnose(case, alpha=None, rho=None, profile=None, show_g4=False, include_private=False):
+    """Run V_diag on one case dict: {name, k, alpha?, q?, batches?, q_prime?, rho?}.
+
+    Public mode (default): oracle-free, G1-G3 only, no Gate 4 field in output.
+    Passing a private profile applies manual knobs; G4 verdict is emitted only
+    when show_g4=True, and M1-M4 text only when include_private=True.
+    """
+    from .profile import g4_block, knobs, public_summary
+
+    kn = knobs(profile)
     k = int(case["k"])
-    a = float(alpha if alpha is not None else case.get("alpha", 0.05))
+    a = float(alpha if alpha is not None else case.get("alpha", kn.get("alpha", 0.05)))
     batches = case["batches"]
     m = len(batches)
     if m < 1 or k < 2:
@@ -105,9 +113,11 @@ def diagnose(case, alpha=None, rho=None):
     v_alpha = level_alpha_threshold(k, a)
 
     # Design-effect correction; rho is never guessed, only applied when supplied.
-    rho_use = float(rho if rho is not None else case.get("rho")) if (rho is not None or case.get("rho") is not None) else None
+    rho_raw = rho if rho is not None else case.get("rho", kn.get("rho"))
+    rho_use = float(rho_raw) if rho_raw is not None else None
+    mult = float(kn.get("v_alpha_multiplier", 1.0))
     de = None
-    v_thr = v_alpha
+    v_thr = mult * v_alpha
     if rho_use is not None:
         de = 1.0 + (m - 1) * rho_use
         v_thr = math.sqrt(max(de, 0.0)) * v_alpha
@@ -150,7 +160,8 @@ def diagnose(case, alpha=None, rho=None):
         ra, rb = _pooled_R(sh["A"]), _pooled_R(sh["B"])
         if ra is not None and rb is not None:
             r_split = _pearson(ra, rb)
-    g2_status = "NOT_APPLICABLE" if r_split is None else ("PASS" if r_split > G2_R_MIN else "STOP")
+    g2_min = float(kn.get("g2_r_min", G2_R_MIN))
+    g2_status = "NOT_APPLICABLE" if r_split is None else ("PASS" if r_split > g2_min else "STOP")
 
     # Top contributing bins by R_i^2 (observation-only localization hint).
     top = sorted(range(k), key=lambda i: R[i] * R[i], reverse=True)[:5]
@@ -160,7 +171,15 @@ def diagnose(case, alpha=None, rho=None):
     ]
 
     alarm = v_diag > v_thr
-    return {
+    gates = {
+        "G1_BH_FDR": {"status": "CONDITIONAL_ON_Q", "rejected_batches": g1_rejected, "m_batches": m,
+                      "note": "Only valid if q is the correct null; see Theorem 1 and V_diag first."},
+        "G2_split_half_r": {"status": g2_status, "r": round(r_split, 4) if r_split is not None else None,
+                            "threshold": g2_min},
+        "G3_V_norm": {"status": "EXCEEDS_THRESHOLD" if alarm else "BELOW_THRESHOLD",
+                      "V_diag": round(v_diag, 4), "threshold": round(v_thr, 4)},
+    }
+    out = {
         "name": case.get("name", "unnamed"),
         "status": "NULL_MIS_SPECIFIED" if alarm else "COMPATIBLE_WITH_Q",
         "V_diag": round(v_diag, 4),
@@ -175,14 +194,24 @@ def diagnose(case, alpha=None, rho=None):
         "alpha": a,
         "rho_supplied": rho_use,
         "top_contributing_bins": top_bins,
-        "gates": {
-            "G1_BH_FDR": {"status": "CONDITIONAL_ON_Q", "rejected_batches": g1_rejected, "m_batches": m,
-                          "note": "Only valid if q is the correct null; see Theorem 1 and V_diag first."},
-            "G2_split_half_r": {"status": g2_status, "r": round(r_split, 4) if r_split is not None else None,
-                                "threshold": G2_R_MIN},
-            "G3_V_norm": {"status": "EXCEEDS_THRESHOLD" if alarm else "BELOW_THRESHOLD",
-                          "V_diag": round(v_diag, 4), "threshold": round(v_thr, 4)},
-            "G4_mechanism": {"status": "REQUIRES_EXTERNAL_M", "checklist": G4_CHECKLIST,
-                             "note": "V_diag flags unreliability of q only; locating and correcting the source requires external mechanism investigation."},
-        },
+        "gates": gates,
     }
+    if profile is not None:
+        out["profile_attached"] = (profile.get("profile_id") or "local")
+        out["manual_knobs"] = {
+            "alpha": a,
+            "g2_r_min": g2_min,
+            "v_alpha_multiplier": mult,
+            "rho": rho_use,
+        }
+        if show_g4:
+            g = g4_block(profile)
+            g4_out = {"status": g.get("verdict") or "INCONCLUSIVE",
+                      "profile_id": public_summary(profile)["profile_id"]}
+            if include_private:
+                for key in ("M1_mechanism_facts", "M2_null_from_mechanism_q_M",
+                            "M3_independent_controls", "M4_scope_and_failure_conditions",
+                            "calibration_note"):
+                    g4_out[key] = g.get(key, "")
+            gates["G4_mechanism"] = g4_out
+    return out
