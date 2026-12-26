@@ -1,0 +1,43 @@
+# four-gate-audit
+
+> Pre-flight null-distribution check for high-dimensional screening. Given binned counts and the null q you assumed, V_diag tells you whether your FDR is trustworthy before you run the screen.
+
+## When to use
+- High-dimensional multiple testing where the assumed null q may be wrong (PRNG / randomness audits, numerical forensic checks, binned residual screening).
+- When a signal passes BH-FDR, split-half stability, and effect size yet still looks suspicious.
+
+## When NOT to use
+- Do not use V_diag to identify the generating mechanism or to declare a finding "true". It only flags that q is unreliable.
+- Do not apply to raw medical numeric columns without re-binning against instrument resolution and deriving q_M from the experimental mechanism.
+
+## Core formula
+r_i^(j) = (c_i^(j) - n_j q_i) / sqrt(n_j q_i);
+R_i = (1/sqrt(m)) sum_j r_i^(j);
+chi2_pool = sum_i R_i^2;
+V_diag = sqrt(chi2_pool / (k-1)).
+Under the global null, chi2_pool => chi2_{k-1}, giving analytic threshold v_alpha = sqrt(chi2_{k-1,1-alpha}/(k-1)).
+Under a common alternative q' != q with equal batch sizes n: lambda = m n Delta(q', q), Delta = sum_i (q'_i - q_i)^2 / q_i.
+For equicorrelated tests: DE = 1 + (m-1) rho inflates the threshold to sqrt(DE) v_alpha.
+
+## Quick start (Python 3.8+, standard library only)
+python -m vdiag examples/milksad_min.json --human
+python -m vdiag examples/csprng_control.json --human
+python -m vdiag <your_counts_and_q.json> --human --out result.json
+
+## Input contract
+JSON with k, alpha (default 0.05), q (default uniform 1/k), batches [{label, counts:[k]}]; optional split_halves {A:[batches], B:[batches]} for G2 split-half r, rho for design-effect correction, q_prime for offline power lambda, and cases[...] for multiple maps/datasets.
+
+## Output contract
+status (NULL_MIS_SPECIFIED | COMPATIBLE_WITH_Q), V_diag, v_alpha, DE, v_alpha_corrected, chi2_pool, lambda, top_contributing_bins, and gates G1..G4. G4 is always REQUIRES_EXTERNAL_M -> docs/G4_CHECKLIST.md.
+
+## Reference results (Milk Sad, 57 weak secp256k1 keys, alpha 0.05)
+byte256: V_diag 5.9244 vs 1.0724 (split r 0.9529);
+high4bit16: 6.1002 vs 1.2909 (r 0.9674);
+digitroot9: 5.7384 vs 1.3923 (r 0.9372).
+CSPRNG control: 0.9992 vs 1.0724 (no alarm).
+
+## Papers and companion audit
+- Reformulated method paper: manuscript/oracle_free_diagnostic.tex / .pdf
+- Earlier four-gate audit paper: manuscript/manuscript.tex / .pdf
+- Reproduction record: manuscript/reproduction_report.html
+- Worked self-audit of 22 external candidates: https://github.com/pangkeng123/crypto-notes-four-gate-audit
