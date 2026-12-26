@@ -18,3 +18,8 @@ Thumbs.db
 *.log
 _trial_*
 _bak_*
+
+# Private G4 calibration profiles (never commit)
+.vdiag/
+.vdiag_private/
+*g4_profile*.json
