@@ -4,7 +4,8 @@
 > you assumed, `V_diag` tells you whether your FDR is trustworthy **before** you run the screen.
 > G1 (BH-FDR), G2 (split-half stability) and G3 (effect size) are all conditional on `q`; when `q`
 > is wrong, all three can pass on a false signal. `V_diag` is an analytic, oracle-free warning on `q`,
-> not a claim about the generating mechanism. Gate 4 requires external mechanism facts.
+> not a claim about the generating mechanism. The public CLI reports G1–G3 only; external mechanism
+> calibration (G4) is kept in a private local profile, never shipped with this package.
 
 **30-second run** (Python 3.8+, standard library only, no install):
 
@@ -16,7 +17,9 @@ python -m vdiag examples/csprng_control.json --human
 Weak Milk Sad secp256k1 keys: `V_diag = 5.9244 / 6.1002 / 5.7384` against analytic thresholds
 `1.0724 / 1.2909 / 1.3923` (byte256 / high4bit16 / digitroot9, α=0.05); CSPRNG control `0.9992`,
 no alarm. Machine-readable entry points: [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md),
-[`CITATION.cff`](CITATION.cff). Before citing any alarm, fill [`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md).
+[`CITATION.cff`](CITATION.cff). Before citing any alarm, record external mechanism facts in a
+private local G4 profile (`python -m vdiag --init-profile`, template in
+[`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md)); the public CLI never emits G4 verdicts.
 
 **Worked audit / companion evidence pack:**
 [pangkeng123/crypto-notes-four-gate-audit](https://github.com/pangkeng123/crypto-notes-four-gate-audit)
@@ -66,6 +69,22 @@ The level-alpha threshold depends only on `(k, alpha)`: at alpha 0.05 it is
 For the **minimal one-line CLI** on pre-binned counts + assumed `q`, see the 30-second run at the
 top (`python -m vdiag <input.json> --human`), input/output contract in [`llms.txt`](llms.txt),
 and three-case real-data examples in `examples/`.
+
+### Private G4 calibration (optional, outside the repository)
+
+The public CLI emits G1–G3 only. Mechanism calibration and manual threshold knobs live in a
+gitignored local profile (`~/.vdiag/g4_profile.json` by default):
+
+```bash
+python -m vdiag --init-profile
+python -m vdiag <input.json> --profile ~/.vdiag/g4_profile.json
+python -m vdiag <input.json> --profile ~/.vdiag/g4_profile.json --show-g4
+```
+
+`--profile` applies manual knobs (`alpha`, `g2_r_min`, `rho`, `v_alpha_multiplier`) and echoes
+them under `manual_knobs` for auditability; `--show-g4` adds the verdict only;
+`--include-private` adds M1–M4 text. No profile, no G4 output. See
+[`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md).
 
 For the full paper reproduction: Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
 From the repository root:
