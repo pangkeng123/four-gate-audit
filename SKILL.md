@@ -16,10 +16,14 @@ Use this skill when the user asks about:
 2. **Run the diagnostic** from the `four-gate-audit` repository root:
    `python -m vdiag <input.json> --human --out result.json`
    If split-half samples are available, include `split_halves: {"A": [...], "B": [...]}` (split over *samples*, not feature positions). If equicorrelation `rho` is known from the study design, pass `--rho`.
-3. **Interpret the four gates**:
+3. **Interpret the public gates (G1–G3)**:
    - G1 BH-FDR and G2 split-half r and G3 V_norm are all conditional on the assumed `q`. Passing all three does NOT establish truth.
    - `status = NULL_MIS_SPECIFIED` means the assumed `q` is unreliable for these data; downstream FDR is not trustworthy. It does NOT name the cause.
-4. **Hand off to G4**: open `docs/G4_CHECKLIST.md` and fill M1 (mechanism facts), M2 (`q_M` derived from M), M3 (independent negative controls), M4 (scope and failure conditions). Stop if M1 or M3 is missing.
+   - The public CLI emits G1–G3 only; it emits no G4 verdict.
+4. **Hand off to G4 externally**: open `docs/G4_CHECKLIST.md`, create a private local profile
+   (`python -m vdiag --init-profile`), and fill M1 (mechanism facts), M2 (`q_M` derived from M),
+   M3 (independent negative controls), M4 (scope and failure conditions). Stop if M1 or M3 is missing.
+   Never commit the profile or infer M1–M4 from the same binned counts.
 
 ## Hard boundaries
 - Never describe a V_diag alarm as "the generating mechanism is X" or "the finding is true".
