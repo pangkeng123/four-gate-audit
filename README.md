@@ -1,5 +1,29 @@
 # Oracle-free diagnostic for null-distribution misspecification
 
+> **Pre-flight null check for high-dimensional screening.** Given binned counts `c` and the null `q`
+> you assumed, `V_diag` tells you whether your FDR is trustworthy **before** you run the screen.
+> G1 (BH-FDR), G2 (split-half stability) and G3 (effect size) are all conditional on `q`; when `q`
+> is wrong, all three can pass on a false signal. `V_diag` is an analytic, oracle-free warning on `q`,
+> not a claim about the generating mechanism. Gate 4 requires external mechanism facts.
+
+**30-second run** (Python 3.8+, standard library only, no install):
+
+```bash
+python -m vdiag examples/milksad_min.json --human
+python -m vdiag examples/csprng_control.json --human
+```
+
+Weak Milk Sad secp256k1 keys: `V_diag = 5.9244 / 6.1002 / 5.7384` against analytic thresholds
+`1.0724 / 1.2909 / 1.3923` (byte256 / high4bit16 / digitroot9, α=0.05); CSPRNG control `0.9992`,
+no alarm. Machine-readable entry points: [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md),
+[`CITATION.cff`](CITATION.cff). Before citing any alarm, fill [`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md).
+
+**Worked audit / companion evidence pack:**
+[pangkeng123/crypto-notes-four-gate-audit](https://github.com/pangkeng123/crypto-notes-four-gate-audit)
+— applying the four gates to 22 shortlisted external notes (3 clear all four gates; 19 out of scope).
+
+---
+
 Reproduction package for two related manuscripts:
 
 1. **Reformulated method paper** (current): *An oracle-free diagnostic for
@@ -39,7 +63,11 @@ The level-alpha threshold depends only on `(k, alpha)`: at alpha 0.05 it is
 
 ## Reproduction
 
-Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
+For the **minimal one-line CLI** on pre-binned counts + assumed `q`, see the 30-second run at the
+top (`python -m vdiag <input.json> --human`), input/output contract in [`llms.txt`](llms.txt),
+and three-case real-data examples in `examples/`.
+
+For the full paper reproduction: Python 3.8+, standard library only. All scripts use fixed seed `20261205`.
 From the repository root:
 
 ```bash
