@@ -42,7 +42,8 @@ CSPRNG control: 0.9992 vs 1.0724 (no alarm).
 
 ## Public docs
 - Rollout plan and acceptance criteria: docs/ROLLOUT_PLAN.md
-- Optional external G4 calibration service: docs/G4_CALIBRATION_SERVICE.md
+- Optional external G4 calibration service (fees, payment): docs/G4_CALIBRATION_SERVICE.md
+- Bilingual EN/ZH quote and scope-confirmation template: docs/QUOTE_TEMPLATE.md
 
 ## Papers and companion audit
 - Reformulated method paper: manuscript/oracle_free_diagnostic.tex / .pdf
