@@ -12,6 +12,7 @@
 ```bash
 python -m vdiag examples/milksad_min.json --human
 python -m vdiag examples/csprng_control.json --human
+python -m vdiag examples/digitroot_drift.json --human
 ```
 
 Weak Milk Sad secp256k1 keys: `V_diag = 5.9244 / 6.1002 / 5.7384` against analytic thresholds
@@ -76,8 +77,8 @@ The level-alpha threshold depends only on `(k, alpha)`: at alpha 0.05 it is
 
 For the **minimal one-line CLI** on pre-binned counts + assumed `q`, see the 30-second run at the
 top (`python -m vdiag <input.json> --human`), input/output contract in [`llms.txt`](llms.txt),
-and worked examples in `examples/` (two real-data cases plus a labelled synthetic
-numeric-column case).
+and three cross-domain examples in `examples/` (weak-key byte bins, real odds-root bins,
+and a labelled synthetic numeric-column case).
 
 ### Private G4 calibration (optional, outside the repository)
 
