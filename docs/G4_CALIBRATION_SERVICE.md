@@ -26,7 +26,46 @@ binning scheme when moving out of the validated byte-level setting.
 | **L2 — Full external calibration** | Mechanism fact gathering; derivation of `q_M` and direction check against `Delta(q_M, q)`; negative-control design and calibration; domain-specific binning adaptation (e.g. instrument resolution for raw numeric columns); minimal breaking test vectors; private profile and auditable result | Medical numeric forensics, PRNG / weak-key audits, experimental data integrity checks |
 | **L3 — Ongoing monitoring** | Multi-batch `V_diag` tracking, versioned G4 records, drift alerts on new batches, and a change log for any manual threshold adjustment | Data pipelines or research programs requiring longitudinal checks |
 
-Fees are quoted per engagement; no pricing is hardcoded in this repository.
+## Fees
+
+List prices are in **USD**; fixed scope, fixed fee, **not hourly**. For clients settling in
+mainland China, the CNY equivalent is calculated at the spot rate on the invoice date.
+
+| Tier | Fee | Turnaround | Billing terms |
+|---|---|---|---|
+| **L1 — Calibration review** | **US$450** / dataset | 2–3 business days | Invoiced on delivery (no deposit) |
+| **L2 — Full external calibration** | **from US$2,500** / engagement | 3–5 business days | 50% deposit, 50% on delivery |
+| **L3 — Ongoing monitoring** | **US$600–1,000 / month** | rolling, quarterly commitment | Monthly in advance |
+
+Add-ons, agreed in writing before work starts:
+
+- Rush delivery (**+30%**): compressed turnaround or weekend work.
+- Additional dataset or additional mechanism hypothesis: **US$200–300** each.
+- One revision round is included per deliverable; scope extensions are quoted separately.
+- L2 is quoted "from" because binning adaptation and control design depend on the
+  instrument resolution and dataset structure; the final fixed fee is confirmed after a
+  short scoping note.
+
+**What the fee does not buy.** The fee is independent of the outcome. G4 is a falsification
+gate, so an engagement may legitimately end at "M1 unavailable" or "no specificity without
+M3" and is billed the same. No tier guarantees a passing verdict, changes the analytic
+formula, or hides a switch that would make a public result look different.
+
+## Payment
+
+Payment rails are agreed per engagement; no account details are published in this repository.
+
+- **USD settlement:** international bank transfer / wire to an overseas USD account, or
+  another mutually agreed USD rail (for example PayPal or Payoneer). The maintainer can
+  receive USD directly; preferred rail and invoicing details are exchanged privately after
+  scope is confirmed.
+- **CNY settlement:** Alipay, WeChat Pay, or domestic bank transfer at the spot rate on the
+  invoice date.
+- **GitHub Sponsors is not a payment channel for this service.** GitHub is used for
+  scoping and issues only; sponsor buttons are not enabled for receiving these fees.
+
+Before invoicing, send a short scoping note covering the dataset, the assumed null `q`,
+what independent mechanism evidence is already available, and the desired turnaround.
 
 ## Contact
 
