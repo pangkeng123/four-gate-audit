@@ -49,6 +49,38 @@ The first command is a synthetic teaching example showing an alarm under a missp
 plus a clean calibrated control; the second is a real-data CSPRNG control. Both run with the
 Python standard library only and emit G1–G3 — no mechanism verdict in public mode.
 
+## Worked public reference: the FSP1 Nature paper audit
+
+NoFake v0.1.2 (2026-12-25) publishes a concrete example of the **original-file adjudication
+layer** on Bersuker et al., *Nature* (2019), FSP1 ferroptosis paper
+([s41586-019-1705-2](https://www.nature.com/articles/s41586-019-1705-2)). Three findings
+are documented with cell coordinates, recomputation and annotated evidence posters:
+
+1. **Fig. 4d vs Fig. 4e**: the H460 Cas9 control and the H1703 empty-vector control are two
+   different lung cancer lines, and 12 of 13 dose groups carry different labelled
+   concentrations, yet **975 pairs of readings are identical cell by cell**
+   (13 groups × 3 wells × 25 time points).
+2. **Extended Data Fig. 6a**: a `***` significance bracket separates two `Cas9ctl`
+   groups, but in source table `Fig E6a` the DMSO column (A) and the RSL3 column (C) are
+   **identical row by row for all 34 cells**, giving `P = 1` on recomputation; the figure
+   legend claims 45 RSL3-treated cells while the table lists 34.
+3. **Fig. 2d vs Extended Data Fig. 3c**: an `FSP1(G2A)–GFP` lane and an `FSP1–GFP`
+   (no emetine) lane are labelled as different conditions, but the blot strips match the
+   **same original lane** after registration (`r = 0.9977`).
+
+Why this belongs in an interface note: it shows the division of labour concretely. A
+family-level `V_diag` sentinel can only report that a family of binned readings is
+incompatible with its assumed `q` and therefore worth escalating; it cannot point to a
+specific cell block, dose label or lane. The FSP1 findings become actionable only because
+NoFake goes back to the original spreadsheets and uncropped blots, records exact
+coordinates, recomputes the statistics, and publishes the poster plus a PubPeer comment
+draft — while still stating that "clues are clues; determination needs evidence".
+
+This is a **public reference to NoFake's work, not data used by this package**. Do not treat
+its hits as a calibration of `V_diag`'s `v_alpha`, as an M3 control for G4, or as an external
+false-positive rate. Neither tool endorses the other; the two layers only queue work to each
+other.
+
 ## Explicit non-claims
 
 - `V_diag` does **not** output a probability of fabrication, and does not license quoting an
