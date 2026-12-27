@@ -43,6 +43,8 @@ CSPRNG control: 0.9992 vs 1.0724 (no alarm).
 
 ## Public docs
 - START HERE: Null-distribution misspecification self-check (discipline, not detector; no q_M required): docs/NULL_MISPECIFICATION_CHECKLIST.md
+- Self-contained distributable agent skill (ask-first, stop-at-first-failure, CLI last): skills/null-misspecification-check/SKILL.md
+- Worked positive/negative cases and public retraction record: skills/null-misspecification-check/references/cases.md
 - 中文版零分布误设自查清单: docs/NULL_MISPECIFICATION_CHECKLIST_ZH.md
 - Seven-day launch units, ready-to-paste copy and execution log: docs/LAUNCH_WEEK.md
 - Rollout plan and acceptance criteria: docs/ROLLOUT_PLAN.md
