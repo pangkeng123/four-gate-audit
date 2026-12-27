@@ -104,7 +104,9 @@ and [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) (bilingual EN/ZH quote an
 template). Domain adaptation and integration notes:
 [`docs/NUMERIC_BINNING_ADAPTATION.md`](docs/NUMERIC_BINNING_ADAPTATION.md) (instrument-resolution
 binning for numeric columns), [`docs/NOFAKE_INTERFACE.md`](docs/NOFAKE_INTERFACE.md) (optional
-family-level sentinel alongside NoFake's RNG ranking score), and
+family-level sentinel alongside NoFake's RNG ranking score;
+[`docs/NOFAKE_FSP1_NOTE_ZH.md`](docs/NOFAKE_FSP1_NOTE_ZH.md) carries the short Chinese note
+on the FSP1 worked reference), and
 [`docs/DIGITROOT_DRIFT.md`](docs/DIGITROOT_DRIFT.md) (baseline-drift case and CSV/JSON converter).
 
 ### How to fill in the quote template
