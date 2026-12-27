@@ -46,6 +46,7 @@ CSPRNG control: 0.9992 vs 1.0724 (no alarm).
 - Bilingual EN/ZH quote and scope-confirmation template: docs/QUOTE_TEMPLATE.md
 - Numeric-column binning adaptation (instrument resolution, q_M): docs/NUMERIC_BINNING_ADAPTATION.md
 - Optional NoFake interface (family-level sentinel, boundaries): docs/NOFAKE_INTERFACE.md
+- Short Chinese note on the FSP1 worked reference: docs/NOFAKE_FSP1_NOTE_ZH.md
 - Digit-root baseline drift case and CSV/JSON converter: docs/DIGITROOT_DRIFT.md
 
 ## Papers and companion audit
