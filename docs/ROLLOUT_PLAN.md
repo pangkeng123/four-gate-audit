@@ -87,6 +87,11 @@ Delivered:
 
 W2 is complete. W3 started on 2026-12-27: see [`LAUNCH_WEEK.md`](LAUNCH_WEEK.md)
 for the seven daily units, ready-to-paste copy, real-terminal demo asset and execution log.
+During W3 the main entry point was reordered to put the **self-check discipline** ahead of
+the CLI: [`NULL_MISPECIFICATION_CHECKLIST.md`](NULL_MISPECIFICATION_CHECKLIST.md) and
+[`NULL_MISPECIFICATION_CHECKLIST_ZH.md`](NULL_MISPECIFICATION_CHECKLIST_ZH.md) translate
+the four gates into questions anyone can answer against raw data without a mechanism-derived
+`q_M`; the code is now an optional numerical appendix.
 
 ### G2 split-half rule
 
