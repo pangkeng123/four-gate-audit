@@ -1,34 +1,36 @@
 ---
-name: vdiag-preflight
-description: Pre-flight null-distribution check for high-dimensional screening. Use when a task involves multiple testing, BH-FDR, false signals that pass internal checks, PRNG or randomness audits, binned count deviations, or deciding whether an assumed null q is trustworthy.
+name: four-gate-audit
+description: Repository-level agent entry for the null-distribution misspecification self-check. This skill should be used before interpreting any high-dimensional screening, BH-FDR, split-half stability, chi-square residual, or binned-count result that relies on an assumed null q. It enforces ask-first, stop-at-first-failure discipline and treats the CLI as an optional numerical appendix.
+agent_created: true
 ---
 
-# V_diag pre-flight null check
+# Repository agent entry: checklist first, CLI last
 
-## Trigger
-Use this skill when the user asks about:
-- "is this FDR / p-value / effect size result real?"
-- high-dimensional screening, binned counts, chi-square residuals, split-half stability
-- PRNG / weak-key / randomness audits, or suspected misspecified null distributions
+This repository's deliverable is a discipline for deciding when to stop, not a detector
+and not a pip package. Before running `python -m vdiag`, read and fill
+[`docs/NULL_MISPECIFICATION_CHECKLIST.md`](docs/NULL_MISPECIFICATION_CHECKLIST.md)
+([中文版](docs/NULL_MISPECIFICATION_CHECKLIST_ZH.md)) — §0 through G4 in order, stopping
+at the first failed premise. Outcomes are `PROCEED` / `STOP` / `OUT OF SCOPE`, never
+"the finding is true" and never "the data were fabricated". No mechanism-derived `q_M`
+is needed to complete the checklist; `q_M` is only needed to make a mechanism claim.
 
-## Procedure
-1. **Collect inputs only**: binned counts `c_i^(j)` per batch and the null `q` the investigator assumed (default uniform `1/k`). Do not look up or infer the true generating mechanism yet — V_diag must stay oracle-free.
-2. **Run the diagnostic** from the `four-gate-audit` repository root:
-   `python -m vdiag <input.json> --human --out result.json`
-   If split-half samples are available, include `split_halves: {"A": [...], "B": [...]}` (split over *samples*, not feature positions). If equicorrelation `rho` is known from the study design, pass `--rho`.
-3. **Interpret the public gates (G1–G3)**:
-   - G1 BH-FDR and G2 split-half r and G3 V_norm are all conditional on the assumed `q`. Passing all three does NOT establish truth.
-   - `status = NULL_MIS_SPECIFIED` means the assumed `q` is unreliable for these data; downstream FDR is not trustworthy. It does NOT name the cause.
-   - The public CLI emits G1–G3 only; it emits no G4 verdict.
-4. **Hand off to G4 externally**: open `docs/G4_CHECKLIST.md`, create a private local profile
-   (`python -m vdiag --init-profile`), and fill M1 (mechanism facts), M2 (`q_M` derived from M),
-   M3 (independent negative controls), M4 (scope and failure conditions). Stop if M1 or M3 is missing.
-   Never commit the profile or infer M1–M4 from the same binned counts.
+For a self-contained, distributable agent skill (with bundled checklist, blank record
+template and worked positive/negative cases), use
+[`skills/null-misspecification-check/SKILL.md`](skills/null-misspecification-check/SKILL.md).
+To install locally, copy that directory into `~/.workbuddy/skills/` or
+`<project>/.workbuddy/skills/`. It has no Python dependency to install; the numerical
+appendix uses the standard library only.
 
 ## Hard boundaries
-- Never describe a V_diag alarm as "the generating mechanism is X" or "the finding is true".
-- Never claim G4 is satisfied from the same binned counts; external mechanism facts and controls are mandatory.
-- `V_diag` is validated on byte-level binning; other domains require re-binning and a mechanism-derived `q_M`.
+- Never validate `q` using `q` itself or the same binned counts under test.
+- Never run with a guessed uniform `1/k` and announce a discovery.
+- An alarm means only "the assumed `q` is unreliable" — never a mechanism or misconduct claim.
+- Public CLI emits G1–G3 only; external mechanism calibration (G4) stays in a gitignored
+  private local profile (`python -m vdiag --init-profile`, blank template in
+  [`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md)).
 
-## Reference
-`manuscript/oracle_free_diagnostic.tex`; worked real-data case `src/realdata_vdiag_case.py`.
+## Trust basis
+Worked positive case (Milk Sad weak keys), deliberate-stop negative case (FSP1 *Nature*
+audit), synthetic teaching case, and the public retraction of 19 of 22 earlier matches
+are documented in
+[`skills/null-misspecification-check/references/cases.md`](skills/null-misspecification-check/references/cases.md).
