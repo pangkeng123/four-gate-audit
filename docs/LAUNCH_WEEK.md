@@ -36,7 +36,9 @@ external answer/post using the text below.
 > 高维筛查里有个上游缺口：FDR、分半稳定、效应量这三道内部检验，全都建立在「你假设的零分布 q 是对的」这个前提上；q 一旦设错，它们会一起通过同一个假信号。我做了一个起飞前检查 `V_diag`：只用观测分箱和假设的 q，不偷看真实生成机制，解析阈值 `v_α = √(χ²_{k−1,1−α}/(k−1))` 只由 (k, α) 决定，一行 `python -m vdiag` 就能跑，纯标准库、零依赖。它只报「q 不可靠」，不定性来源；机制核对（G4）必须靠外部证据，不能从同一批数据里自证。
 > https://github.com/pangkeng123/four-gate-audit
 
-**Asset:** [`README.md`](../README.md) top section; formula derivation in
+**Asset:** [`README.md`](../README.md) top section (checklist first, CLI as optional
+appendix); [`docs/NULL_MISPECIFICATION_CHECKLIST.md`](NULL_MISPECIFICATION_CHECKLIST.md)
+/ [`中文版`](NULL_MISPECIFICATION_CHECKLIST_ZH.md); formula derivation in
 `manuscript/oracle_free_diagnostic.tex` (Theorem 1 / Theorem 2 / Corollary 5).
 
 ---
