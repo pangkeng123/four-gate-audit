@@ -1,5 +1,14 @@
 # Oracle-free diagnostic for null-distribution misspecification
 
+> **Start with the checklist, not the CLI.** The core deliverable here is a discipline
+> for deciding when to stop — not a detector and not a pip package. Fill in the
+> [Null-Distribution Misspecification Self-Check](docs/NULL_MISPECIFICATION_CHECKLIST.md)
+> ([中文版](docs/NULL_MISPECIFICATION_CHECKLIST_ZH.md)) before running any command.
+> It works **without** a mechanism-derived `q_M`; its outcomes are `PROCEED` / `STOP` /
+> `OUT OF SCOPE`, never "the finding is true" or "the data were fabricated". The code
+> below is an optional numerical appendix — running the CLI with a guessed `q` before
+> answering the checklist is the exact misuse this project warns against.
+
 > **Pre-flight null check for high-dimensional screening.** Given binned counts `c` and the null `q`
 > you assumed, `V_diag` tells you whether your FDR is trustworthy **before** you run the screen.
 > G1 (BH-FDR), G2 (split-half stability) and G3 (effect size) are all conditional on `q`; when `q`
@@ -7,7 +16,7 @@
 > not a claim about the generating mechanism. The public CLI reports G1–G3 only; external mechanism
 > calibration (G4) is kept in a private local profile, never shipped with this package.
 
-**30-second run** (Python 3.8+, standard library only, no install):
+**30-second run (optional numerical appendix)** (Python 3.8+, standard library only, no install):
 
 ```bash
 python -m vdiag examples/milksad_min.json --human
@@ -103,7 +112,10 @@ Public engineering and service notes: [`docs/LAUNCH_WEEK.md`](docs/LAUNCH_WEEK.m
 [`docs/G4_CALIBRATION_SERVICE.md`](docs/G4_CALIBRATION_SERVICE.md) (optional external
 mechanism-calibration service, fees and payment rails; public CLI stays free and reproducible)
 and [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) (bilingual EN/ZH quote and scope-confirmation
-template). Domain adaptation and integration notes:
+template). Self-check discipline (the main entry point):
+[`docs/NULL_MISPECIFICATION_CHECKLIST.md`](docs/NULL_MISPECIFICATION_CHECKLIST.md) /
+[`docs/NULL_MISPECIFICATION_CHECKLIST_ZH.md`](docs/NULL_MISPECIFICATION_CHECKLIST_ZH.md).
+Domain adaptation and integration notes:
 [`docs/NUMERIC_BINNING_ADAPTATION.md`](docs/NUMERIC_BINNING_ADAPTATION.md) (instrument-resolution
 binning for numeric columns), [`docs/NOFAKE_INTERFACE.md`](docs/NOFAKE_INTERFACE.md) (optional
 family-level sentinel alongside NoFake's RNG ranking score;
