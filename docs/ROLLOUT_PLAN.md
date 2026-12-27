@@ -92,6 +92,13 @@ the CLI: [`NULL_MISPECIFICATION_CHECKLIST.md`](NULL_MISPECIFICATION_CHECKLIST.md
 [`NULL_MISPECIFICATION_CHECKLIST_ZH.md`](NULL_MISPECIFICATION_CHECKLIST_ZH.md) translate
 the four gates into questions anyone can answer against raw data without a mechanism-derived
 `q_M`; the code is now an optional numerical appendix.
+The discipline is also distributed as a self-contained, zero-install agent skill at
+[`skills/null-misspecification-check/SKILL.md`](../skills/null-misspecification-check/SKILL.md),
+bundling both checklist languages, a blank record template and the worked
+positive/negative cases plus retraction record
+([`references/cases.md`](../skills/null-misspecification-check/references/cases.md)).
+It is a review-style skill that enforces ask-first / stop-at-first-failure / CLI-last,
+not a run-and-score detector; no pip package or marketplace listing is planned.
 
 ### G2 split-half rule
 
