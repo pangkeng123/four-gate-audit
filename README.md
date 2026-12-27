@@ -96,7 +96,9 @@ them under `manual_knobs` for auditability; `--show-g4` adds the verdict only;
 `--include-private` adds M1–M4 text. No profile, no G4 output. See
 [`docs/G4_CHECKLIST.md`](docs/G4_CHECKLIST.md).
 
-Public engineering and service notes: [`docs/ROLLOUT_PLAN.md`](docs/ROLLOUT_PLAN.md)
+Public engineering and service notes: [`docs/LAUNCH_WEEK.md`](docs/LAUNCH_WEEK.md)
+(seven-day launch units, ready-to-paste copy and execution log),
+[`docs/ROLLOUT_PLAN.md`](docs/ROLLOUT_PLAN.md)
 (rollout plan and acceptance criteria) and
 [`docs/G4_CALIBRATION_SERVICE.md`](docs/G4_CALIBRATION_SERVICE.md) (optional external
 mechanism-calibration service, fees and payment rails; public CLI stays free and reproducible)
