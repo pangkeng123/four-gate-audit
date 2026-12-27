@@ -16,6 +16,17 @@
 > not a claim about the generating mechanism. The public CLI reports G1–G3 only; external mechanism
 > calibration (G4) is kept in a private local profile, never shipped with this package.
 
+**Why trust a checklist instead of a detector.** The discipline is backed by a worked
+positive case (Milk Sad weak keys, real data, `V_diag = 5.9244 / 6.1002 / 5.7384` with
+CSPRNG control `0.9992`), a deliberate-stop negative case (FSP1 *Nature* audit: no raw
+tables, no mechanism `q_M` → no `V_diag` run rather than a forced alarm), a labelled
+synthetic teaching case, and a public retraction of 19 of 22 earlier "matches" from our
+own audit. See [`skills/null-misspecification-check/references/cases.md`](skills/null-misspecification-check/references/cases.md).
+It is also packaged as a self-contained, zero-install
+[agent skill](skills/null-misspecification-check/SKILL.md) (copy the directory into
+`~/.workbuddy/skills/` or `<project>/.workbuddy/skills/`) so an AI assistant enforces
+the stops automatically.
+
 **30-second run (optional numerical appendix)** (Python 3.8+, standard library only, no install):
 
 ```bash
