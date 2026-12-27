@@ -47,7 +47,7 @@ Three upstream domains share this single layer without changing the method:
 | W0 | Searchable, readable metadata and top-of-README summary; cross-links | Done |
 | W1 | One-line CLI + real-data examples + `llms.txt` / `SKILL.md` / `CITATION.cff` + blank G4 checklist + private G4 profile support | Done |
 | W2 | Three cross-domain minimal examples, numeric-column binning adaptation, integration note | Done — 3 of 3 examples (2 real-data + 1 labelled synthetic), numeric adaptation and NoFake interface note |
-| W3 | Seven-day launch of self-contained units | Not started |
+| W3 | Seven-day launch of self-contained units | In progress — D1 published 2026-12-27; D2–D7 prepared in `docs/LAUNCH_WEEK.md` |
 | W4 | Review forks, citations, substantive discussion, integrator replies | Not started |
 
 ### W1 acceptance criteria (verified)
@@ -85,7 +85,8 @@ Delivered:
   goals): daily regime shifts break `q` even when multi-day aggregates do not.
   The tool supports both `--from-results` (per-match odds) and `--input` (pre-binned CSV/JSON).
 
-W2 is complete. W3 (seven-day launch) is deferred at the author's request.
+W2 is complete. W3 started on 2026-12-27: see [`LAUNCH_WEEK.md`](LAUNCH_WEEK.md)
+for the seven daily units, ready-to-paste copy, real-terminal demo asset and execution log.
 
 ### G2 split-half rule
 
